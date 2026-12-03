@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 YKS — Sunum, Puan Hesaplayıcı ve Strateji Merkezi</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg: #F8F7F4;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --ink: #0F172A;
+      --muted: #475569;
+      --accent: #EA580C;
+      --dark: #0C0F14;
+      --dark-ink: #F8FAFC;
+      --dark-muted: #94A3B8;
+      --dark-accent: #F97316;
+      --font-sans: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+
+    .hero {
+      background: var(--dark);
+      color: var(--dark-ink);
+      border-radius: 18px;
+      padding: 44px 42px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dark-accent);
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 46px;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      margin-top: 10px;
+    }
+
+    .lead {
+      color: var(--dark-muted);
+      font-size: 18px;
+      max-width: 700px;
+      margin-top: 12px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--dark-accent);
+      color: #0C0F14;
+    }
+
+    .btn-secondary {
+      background: #141922;
+      color: var(--dark-ink);
+      border: 1px solid #1E293B;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 34px; }
+      .hero { padding: 30px 24px; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .card h2 {
+      font-size: 22px;
+      margin-top: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-top: 8px;
+    }
+
+    .card-link {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 18px;
+    }
+
+    .docs-row {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .docs-row { grid-template-columns: 1fr; }
+    }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    footer a { color: var(--ink); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">2027 YKS · 2018–2026 VERİ SETİ · @umutsahin.tr</div>
+      <h1>TYT Puan Mekaniği, Konu Yoğunluğu &amp; Hesaplayıcı</h1>
+      <p class="lead">
+        Son 9 yılın ÖSYM puan katkıları ile son 7 TYT'nin (2020 ve 2023 hariç) ders bazlı konu dağılımından üretilen sinematik sunum, interaktif hesaplayıcı ve strateji rehberi.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./yks-2027-tyt-sunum.html">16 Slaytlık Sunumu Aç →</a>
+        <a class="btn btn-secondary" href="./yks-2027-hesaplayici.html">Puan &amp; Eksik Konu Hesaplayıcı →</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <a class="card" href="./yks-2027-tyt-sunum.html">
+        <div>
+          <span class="card-tag">SUNUM · 1280×720</span>
+          <h2>Sinematik HTML/SVG Sunum</h2>
+          <p>Ok tuşlarıyla gezilebilen, PDF'e aktarılabilen 16 sahnelik veri sunumu: standart sapma eğrileri, 40 soru Türkçe ızgarası ve 84/255 Pareto matrisi.</p>
+        </div>
+        <span class="card-link">yks-2027-tyt-sunum.html →</span>
+      </a>
+
+      <a class="card" href="./yks-2027-hesaplayici.html">
+        <div>
+          <span class="card-tag">İNTERAKTİF ARAÇ</span>
+          <h2>YKS Puan &amp; Pareto Konu Bulucu</h2>
+          <p>SAY, EA, SÖZ ve DİL netlerinizi 2024–2026 katsayılarıyla puana çevirin; +1 net kaldıracını ve 88 net Pareto hedefindeki ilk 5 eksik konunuzu görün.</p>
+        </div>
+        <span class="card-link">yks-2027-hesaplayici.html →</span>
+      </a>
+    </section>
+
+    <section class="docs-row">
+      <a class="card" href="https://github.com/merakediyoruzcom/yks-2027-sunum/blob/main/yks-2027-strateji-rehberi.md" target="_blank" rel="noopener">
+        <div>
+          <span class="card-tag">STRATEJİ</span>
+          <h2 style="font-size:18px;">Çalışma &amp; Strateji Rehberi</h2>
+          <p>4 puan türüne özel kaldıraçlar ve 3 fazlı TYT yol haritası.</p>
+        </div>
+        <span class="card-link">GitHub'da Oku →</span>
+      </a>
+
+      <a class="card" href="https://github.com/merakediyoruzcom/yks-2027-sunum/blob/main/yks-2027-icerik-analizi.md" target="_blank" rel="noopener">
+        <div>
+          <span class="card-tag">ANALİZ &amp; QA</span>
+          <h2 style="font-size:18px;">İçerik Analizi &amp; Tablolar</h2>
+          <p>Veri tutarlılık denetimi, düzenlenmiş ağırlık ve 9 yıllık seriler.</p>
+        </div>
+        <span class="card-link">GitHub'da Oku →</span>
+      </a>
+
+      <a class="card" href="https://github.com/merakediyoruzcom/yks-2027-sunum/blob/main/yks-2027-veri-seti.json" target="_blank" rel="noopener">
+        <div>
+          <span class="card-tag">VERİ SETİ · JSON</span>
+          <h2 style="font-size:18px;">Yapılandırılmış Veri (JSON)</h2>
+          <p>Tüm ÖSYM ağırlıkları, 9 yıllık matrisler ve 78 konu/ünite kaydı.</p>
+        </div>
+        <span class="card-link">JSON'u İncele →</span>
+      </a>
+    </section>
+
+    <footer>
+      <span>Kaynak sunum verisi: @umutsahin.tr (2018–2026)</span>
+      <a href="https://github.com/merakediyoruzcom/yks-2027-sunum" target="_blank" rel="noopener">github.com/merakediyoruzcom/yks-2027-sunum</a>
+    </footer>
+  </main>
+</body>
+</html>

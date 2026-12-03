@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 YKS — TYT Puan Mekaniği ve Konu Yoğunluğu (@umutsahin.tr)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg-canvas: #07090C;
+      --dark-bg: #0C0F14;
+      --dark-ink: #F8FAFC;
+      --dark-muted: #94A3B8;
+      --dark-line: #1E293B;
+      --dark-accent: #F97316;
+      --dark-accent-soft: rgba(249, 115, 22, 0.14);
+
+      --light-bg: #F8F7F4;
+      --light-ink: #0F172A;
+      --light-muted: #475569;
+      --light-line: #E2E8F0;
+      --light-accent: #EA580C;
+      --light-accent-soft: rgba(234, 88, 12, 0.12);
+
+      --font-display: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-canvas);
+      color: var(--dark-ink);
+      font-family: var(--font-display);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      padding: 32px 0 64px 0;
+    }
+
+    .slide-wrapper {
+      width: 1280px;
+      height: 720px;
+      transform-origin: top center;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    .slide-container {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 52px 72px;
+      box-sizing: border-box;
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .slide-dark {
+      background-color: var(--dark-bg);
+      color: var(--dark-ink);
+    }
+
+    .slide-light {
+      background-color: var(--light-bg);
+      color: var(--light-ink);
+    }
+
+    /* Meta Header & Footer */
+    .meta-top, .meta-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .meta-top {
+      padding-bottom: 16px;
+      border-bottom: 1px solid;
+    }
+
+    .meta-bottom {
+      padding-top: 16px;
+      border-top: 1px solid;
+      text-transform: none;
+      letter-spacing: 0.02em;
+    }
+
+    .slide-dark .meta-top,
+    .slide-dark .meta-bottom {
+      border-color: var(--dark-line);
+      color: var(--dark-muted);
+    }
+
+    .slide-light .meta-top,
+    .slide-light .meta-bottom {
+      border-color: var(--light-line);
+      color: var(--light-muted);
+    }
+
+    .tag-accent {
+      font-weight: 600;
+    }
+    .slide-dark .tag-accent { color: var(--dark-accent); }
+    .slide-light .tag-accent { color: var(--light-accent); }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      min-height: 0;
+    }
+
+    /* Typography */
+    .h1-hero {
+      font-size: 128px;
+      line-height: 0.92;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .h2-scene {
+      font-size: 46px;
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .h3-scene {
+      font-size: 34px;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .sub-lead {
+      font-size: 22px;
+      line-height: 1.35;
+      font-weight: 400;
+    }
+
+    .slide-dark .muted { color: var(--dark-muted); }
+    .slide-light .muted { color: var(--light-muted); }
+    .slide-dark .accent { color: var(--dark-accent); }
+    .slide-light .accent { color: var(--light-accent); }
+
+    .mono { font-family: var(--font-mono); }
+
+    .giant-metric {
+      font-size: 136px;
+      line-height: 0.9;
+      font-weight: 700;
+      letter-spacing: -0.045em;
+    }
+
+    /* Print / PDF Export */
+    @media print {
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+      html, body {
+        background: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .deck {
+        gap: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      .slide-wrapper {
+        transform: none !important;
+        height: 720px !important;
+        width: 1280px !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      .slide-container {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck">
+
+    <!-- SLIDE 01 · DARK · KAPAK -->
+    <div class="slide-wrapper">
+      <section class="slide-container slide-dark" id="slide-1">
+        <header class="meta-top">
+          <span class="tag-accent">VERİ ANALİZİ · 2018–2026</span>
+          <span>01 / 16</span>
+        </header>
+
+        <div class="slide-body" style="justify-content: space-between; padding: 28px 0 20px 0;">
+          <div>
+            <h1 class="h1-hero">2027 <span class="accent">YKS</span></h1>
+            <p class="sub-lead" style="margin-top: 18px; font-size: 30px; font-weight: 500; max-width: 780px;">
+              TYT'de en çok soru gelen ünite ve konular
+            </p>
+            <p class="mono muted" style="margin-top: 14px; font-size: 14px;">
+              9 yılda 7 sınav · + YKS puanı nasıl hesaplanıyor?
+            </p>
+          </div>
+
+          <!-- 9-Year Timeline SVG -->
+          <div style="width: 100%; margin-top: 16px;">
+            <svg viewBox="0 0 1136 140" width="100%" height="140" aria-label="2018-2026 9 yıl 7 sınav zaman çizelgesi">
+              <!-- Base horizontal rail -->
+              <line x1="48" y1="64" x2="1088" y2="64" stroke="#1E293B" stroke-width="2" />
+              <!-- Active glow segment -->
+              <line x1="48" y1="64" x2="1088" y2="64" stroke="#F97316" stroke-width="2" stroke-opacity="0.35" stroke-dasharray="4 6" />
+
+              <!-- 2018 (active) -->
+              <circle cx="48" cy="64" r="10" fill="#F97316" />
+              <text x="48" y="102" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" text-anchor="middle">2018</text>
+
+              <!-- 2019 (active) -->
+              <circle cx="178" cy="64" r="10" fill="#F97316" />
+              <text x="178" y="102" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" text-anchor="middle">2019</text>
+
+              <!-- 2020 (excluded: Salgın) -->
+              <circle cx="308" cy="64" r="10" fill="#0C0F14" stroke="#475569" stroke-width="2" stroke-dasharray="3 3" />
+              <line x1="296" y1="76" x2="320" y2="52" stroke="#64748B" stroke-width="2" />
+              <text x="308" y="34" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">SALGIN</text>
+              <text x="308" y="102" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="middle">2020</text>
+
+              <!-- 2021 (active) -->
+              <circle cx="438" cy="64" r="10" fill="#F97316" />
+              <text x="438" y="102" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" text-anchor="middle">2021</text>
+
+              <!-- 2022 (active) -->
+              <circle cx="568" cy="64" r="10" fill="#F97316" />
+              <text x="568" y="102" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" text-anchor="middle">2022</text>
+
+              <!-- 2023 (excluded: Deprem) -->
+              <circle cx="698" cy="64" r="10" fill="#0C0F14" stroke="#475569" stroke-width="2" stroke-dasharray="3 3" />
+              <line x1="686" y1="76" x2="710" y2="52" stroke="#64748B" stroke-width="2" />
+              <text x="698" y="34" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">DEPREM</text>
+              <text x="698" y="102" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="middle">2023</text>
+
+              <!-- 2024 (active) -->
+              <circle cx="828" cy="64" r="10" fill="#F97316" />
+              <text x="828" y="102" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" text-anchor="middle">2024</text>
+
+              <!-- 2025 (active) -->
+              <circle cx="958" cy="64" r="10" fill="#F97316" />
+              <text x="958" y="102" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" text-anchor="middle">2025</text>
+
+              <!-- 2026 (active latest) -->
+              <circle cx="1088" cy="64" r="16" fill="#F97316" fill-opacity="0.22" />
+              <circle cx="1088" cy="64" r="10" fill="#F97316" />
+              <text x="1088" y="102" fill="#F97316" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle">2026</text>
+            </svg>
+          </div>
+        </div>
+
+        <footer class="meta-bottom">
+          <span>2027 YKS · @umutsahin.tr</span>
+          <span>2020 ve 2023 olağan dışı yıllardı; konu dağılımına katılmadı.</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- SLIDE 02 · LIGHT · SUNUM ROTASI -->
+    <div class="slide-wrapper">
+      <section class="slide-container slide-light" id="slide-2">
+        <header class="meta-top">
+          <span class="tag-accent">BU SUNUMDA</span>
+          <span>02 / 16</span>
+        </header>
+
+        <div class="slide-body" style="justify-content: center;">
+          <div style="display: grid; grid-template-columns: 1fr 140px 1fr; align-items: center; gap: 24px;">
+            <div>
+              <div class="mono accent" style="font-size: 96px; font-weight: 700; line-height: 0.9;">01</div>
+              <h2 class="h2-scene" style="margin-top: 16px;">Puan Mekaniği</h2>
+              <p class="sub-lead muted" style="margin-top: 14px; font-size: 20px;">
+                Net puana nasıl dönüşür? 2024–2026'da hangi test kaç puan getirdi?
+              </p>
+            </div>
+
+            <svg viewBox="0 0 140 80" width="140" height="80" aria-hidden="true">
+              <line x1="8" y1="40" x2="120" y2="40" stroke="#EA580C" stroke-width="3" />
+              <polyline points="108,28 124,40 108,52" fill="none" stroke="#EA580C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+
+            <div>
+              <div class="mono" style="font-size: 96px; font-weight: 700; line-height: 0.9; color: #0F172A;">02</div>
+              <h2 class="h2-scene" style="margin-top: 16px;">Konu Haritası</h2>
+              <p class="sub-lead muted" style="margin-top: 14px; font-size: 20px;">
+                Son 7 TYT'de hangi konudan kaç soru geldi?
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="meta-bottom">
+          <span>2027 YKS · @umutsahin.tr</span>
+          <span>Önce puan: net, puana nasıl dönüşüyor? →</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- SLIDE 03 · LIGHT · ÖSYM PUAN MOTORU -->
+    <div class="slide-wrapper">
+      <section class="slide-container slide-light" id="slide-3">
+        <header class="meta-top">
+          <span class="tag-accent">01 · PUAN HESAPLAMA</span>
+          <span>03 / 16</span>
+        </header>
+
+        <div class="slide-body" style="justify-content: space-evenly;">
+          <div>
+            <h2 class="h2-scene">ÖSYM kılavuzuna göre <span class="accent">6 adım</span></h2>
+            <p class="sub-lead muted" style="margin-top: 10px;">Ham netten yerleştirme puanına giden değişmez algoritma.</p>
+          </div>
+
+          <svg viewBox="0 0 1136 270" width="100%" height="270" aria-label="ÖSYM 6 adımlı puan hesaplama akışı">
+            <!-- Connecting arrows -->
+            <line x1="125" y1="74" x2="215" y2="74" stroke="#CBD5E1" stroke-width="2" />
+            <line x1="315" y1="74" x2="405" y2="74" stroke="#CBD5E1" stroke-width="2" />
+            <line x1="505" y1="74" x2="595" y2="74" stroke="#CBD5E1" stroke-width="2" />
+            <line x1="695" y1="74" x2="785" y2="74" stroke="#CBD5E1" stroke-width="2" />
+            <line x1="885" y1="74" x2="975" y2="74" stroke="#EA580C" stroke-width="2.5" />
+
+            <!-- Step 1 -->
+            <rect x="20" y="34" width="110" height="80" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+            <text x="75" y="64" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" text-anchor="middle">01</text>
+            <text x="75" y="92" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Net</text>
+            <text x="75" y="150" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">D − Y ÷ 4</text>
+            <text x="75" y="174" fill="#475569" font-family="Space Grotesk, sans-serif" font-size="13" text-anchor="middle">Her test ayrı</text>
+
+            <!-- Step 2 -->
+            <rect x="210" y="34" width="110" height="80" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+            <text x="265" y="64" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" text-anchor="middle">02</text>
+            <text x="265" y="92" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Ort. &amp; SS</text>
+            <text x="265" y="150" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">Son sınıf</text>
+            <text x="265" y="174" fill="#475569" font-family="Space Grotesk, sans-serif" font-size="13" text-anchor="middle">aday netlerinden</text>
+
+            <!-- Step 3 -->
+            <rect x="400" y="34" width="110" height="80" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="2" />
+            <text x="455" y="64" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" text-anchor="middle">03</text>
+            <text x="455" y="92" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Standart P.</text>
+            <text x="455" y="150" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" text-anchor="middle">(N−Ort)÷SS×10+50</text>
+            <text x="455" y="174" fill="#475569" font-family="Space Grotesk, sans-serif" font-size="13" text-anchor="middle">Asıl ayrışma noktası</text>
+
+            <!-- Step 4 -->
+            <rect x="590" y="34" width="110" height="80" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+            <text x="645" y="64" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" text-anchor="middle">04</text>
+            <text x="645" y="92" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Ağırlık</text>
+            <text x="645" y="150" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">∑ (SP × Pay)</text>
+            <text x="645" y="174" fill="#475569" font-family="Space Grotesk, sans-serif" font-size="13" text-anchor="middle">SAY · EA · SÖZ · DİL</text>
+
+            <!-- Step 5 -->
+            <rect x="780" y="34" width="110" height="80" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+            <text x="835" y="64" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" text-anchor="middle">05</text>
+            <text x="835" y="92" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" text-anchor="middle">100–500</text>
+            <text x="835" y="150" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">Ham Puan</text>
+            <text x="835" y="174" fill="#475569" font-family="Space Grotesk, sans-serif" font-size="13" text-anchor="middle">En az 100 · En çok 500</text>
+
+            <!-- Step 6 -->
+            <rect x="970" y="34" width="146" height="80" rx="10" fill="#0F172A" />
+            <text x="1043" y="64" fill="#F97316" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" text-anchor="middle">06 · SONUÇ</text>
+            <text x="1043" y="92" fill="#F8FAFC" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" text-anchor="middle">+ OBP</text>
+            <text x="1043" y="150" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" text-anchor="middle">Dip. × 5 × 0,12</text>
+            <text x="1043" y="174" fill="#EA580C" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="600" text-anchor="middle">En fazla +60 puan</text>
+          </svg>
+        </div>
+
+        <footer class="meta-bottom">
+          <span>2027 YKS · @umutsahin.tr</span>
+          <span>Peki ÖSYM hangi teste ne kadar ağırlık veriyor? →</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- SLIDE 04 · LIGHT · KAĞIT ÜSTÜNDEKİ AĞIRLIKLAR -->
+    <div class="slide-wrapper">
+      <section class="slide-container slide-light" id="slide-4">
+        <header class="meta-top">
+          <span class="tag-accent">01 · RESMİ AĞIRLIKLAR</span>
+          <span>04 / 16</span>
+        </header>
+
+        <div class="slide-body" style="justify-content: space-evenly;">
+          <div>
+            <h2 class="h2-scene">Dört puan türünde de <span class="accent">%40 TYT</span></h2>
+            <p class="sub-lead muted" style="margin-top: 8px;">Kalan %60 AYT veya YDT'den geliyor — en azından kâğıt üstünde.</p>
+          </div>
+
+          <!-- 100% Stacked Bar Chart: 4 Score Types (x: 110 to 1110, width = 1000px => 1% = 10px) -->
+          <svg viewBox="0 0 1136 330" width="100%" height="330" aria-label="ÖSYM puan türleri ağırlık dağılımı">
+            <!-- Header markers -->
+            <text x="310" y="24" fill="#475569" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" text-anchor="middle">TYT TESTLERİ · %40</text>
+            <text x="810" y="24" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" text-anchor="middle">AYT / YDT TESTLERİ · %60</text>
+
+            <!-- SAY Row (y=50) -->
+            <text x="0" y="82" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700">SAY</text>
+            <rect x="110" y="52" width="132" height="44" fill="#334155" />
+            <text x="176" y="79" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">TR 13,2</text>
+            <rect x="242" y="52" width="68" height="44" fill="#64748B" />
+            <text x="276" y="79" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">SOS</text>
+            <rect x="310" y="52" width="132" height="44" fill="#EA580C" />
+            <text x="376" y="79" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">MAT 13,2</text>
+            <rect x="442" y="52" width="68" height="44" fill="#94A3B8" />
+            <text x="476" y="79" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">FEN</text>
+
+            <rect x="512" y="52" width="298" height="44" fill="#0F172A" />
+            <text x="661" y="79" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" text-anchor="middle">AYT MAT %30</text>
+            <rect x="812" y="52" width="98" height="44" fill="#1E293B" />
+            <text x="861" y="79" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">FİZ %10</text>
+            <rect x="912" y="52" width="98" height="44" fill="#334155" />
+            <text x="961" y="79" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">KİM %10</text>
+            <rect x="1012" y="52" width="98" height="44" fill="#475569" />
+            <text x="1061" y="79" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">BİY %10</text>
+
+            <!-- EA Row (y=120) -->
+            <text x="0" y="152" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700">EA</text>
+            <rect x="110" y="122" width="132" height="44" fill="#334155" />
+            <rect x="242" y="122" width="68" height="44" fill="#64748B" />
+            <rect x="310" y="122" width="132" height="44" fill="#EA580C" />
+            <rect x="442" y="122" width="68" height="44" fill="#94A3B8" />
+            <text x="310" y="149" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">TYT: TR 13,2 · SOS 6,8 · MAT 13,2 · FEN 6,8</text>
+
+            <rect x="512" y="122" width="298" height="44" fill="#0F172A" />
+            <text x="661" y="149" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" text-anchor="middle">AYT MAT %30</text>
+            <rect x="812" y="122" width="178" height="44" fill="#EA580C" fill-opacity="0.88" />
+            <text x="901" y="149" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">EDEBİYAT %18</text>
+            <rect x="992" y="122" width="68" height="44" fill="#334155" />
+            <text x="1026" y="149" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">TAR1 %7</text>
+            <rect x="1062" y="122" width="48" height="44" fill="#64748B" />
+            <text x="1086" y="149" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">COĞ</text>
+
+            <!-- SÖZ Row (y=190) -->
+            <text x="0" y="222" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700">SÖZ</text>
+            <rect x="110" y="192" width="132" height="44" fill="#334155" />
+            <rect x="242" y="192" width="68" height="44" fill="#64748B" />
+            <rect x="310" y="192" width="132" height="44" fill="#EA580C" />
+            <rect x="442" y="192" width="68" height="44" fill="#94A3B8" />
+            <text x="310" y="219" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">TYT %40 (120 soru)</text>
+
+            <rect x="512" y="192" width="178" height="44" fill="#EA580C" fill-opacity="0.88" />
+            <text x="601" y="219" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">EDB %18</text>
+            <rect x="692" y="192" width="88" height="44" fill="#0F172A" />
+            <text x="736" y="219" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">FEL %9</text>
+            <rect x="782" y="192" width="78" height="44" fill="#1E293B" />
+            <text x="821" y="219" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">TAR2 %8</text>
+            <rect x="862" y="192" width="78" height="44" fill="#334155" />
+            <text x="901" y="219" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">COĞ2 %8</text>
+            <rect x="942" y="192" width="68" height="44" fill="#475569" />
+            <text x="976" y="219" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">TAR1 %7</text>
+            <rect x="1012" y="192" width="48" height="44" fill="#64748B" />
+            <text x="1036" y="219" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">COĞ1</text>
+            <rect x="1062" y="192" width="48" height="44" fill="#94A3B8" />
+            <text x="1086" y="219" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" text-anchor="middle">DİN</text>
+
+            <!-- DİL Row (y=260) -->
+            <text x="0" y="292" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700">DİL</text>
+            <rect x="110" y="262" width="132" height="44" fill="#334155" />
+            <rect x="242" y="262" width="68" height="44" fill="#64748B" />
+            <rect x="310" y="262" width="132" height="44" fill="#EA580C" />
+            <rect x="442" y="262" width="68" height="44" fill="#94A3B8" />
+            <text x="310" y="289" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">TYT %40</text>
+
+            <rect x="512" y="262" width="598" height="44" fill="#0F172A" />
+            <text x="811" y="289" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" text-anchor="middle">YABANCI DİL (YDT · 80 soru) · %60</text>
+
+            <!-- 40% Split Dashed Marker -->
+            <line x1="511" y1="36" x2="511" y2="318" stroke="#EA580C" stroke-width="2" stroke-dasharray="5 5" />
+          </svg>
+        </div>
+
+        <footer class="meta-bottom">
+          <span>2027 YKS · @umutsahin.tr</span>
+          <span>Ama aynı ağırlıktaki testlerin 1 neti aynı puanı getirmedi. →</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- SLIDE 05 · DARK · SAY 2026 KIRILMASI -->
+    <div class="slide-wrapper">
+      <section class="slide-container slide-dark" id="slide-5">
+        <header class="meta-top">
+          <span class="tag-accent">01 · SAYISAL (SAY) GERÇEĞİ</span>
+          <span>05 / 16</span>
+        </header>
+
+        <div class="slide-body" style="display: grid; grid-template-columns: 420px 1fr; gap: 56px; align-items: center;">
+          <!-- Left giant metric -->
+          <div>
+            <div class="giant-metric accent">%47</div>
+            <h2 class="h3-scene" style="margin-top: 16px;">2026'da SAY puanının neredeyse yarısı matematikten geldi.</h2>
+            <p class="mono muted" style="margin-top: 16px; font-size: 13px; line-height: 1.7;">
+              Temel Mat %15,3 (1,45/net) + AYT Mat %31,5 (2,98/net)<br />
+              Biy 2,58 · Fiz 2,50 · Kim 2,49 · Fen 1,16
+            </p>
+          </div>
+
+          <!-- Right: Dual-line chart comparing Sosyal vs Türkçe 1 net value (2024-2026) -->
+          <div style="border-left: 1px solid #1E293B; padding-left: 48px;">
+            <div class="mono" style="font-size: 13px; color: #F8FAFC; margin-bottom: 12px;">
+              1 NET KAÇ PUAN GETİRDİ? · <span class="accent">SOSYAL (%6,8)</span> vs <span class="muted">TÜRKÇE (%13,2)</span>
+            </div>
+            <svg viewBox="0 0 600 280" width="100%" height="280" aria-label="Sosyal ve Türkçe 1 net puan grafiği 2024-2026">
+              <!-- Horizontal reference grid -->
+              <line x1="60" y1="220" x2="540" y2="220" stroke="#1E293B" stroke-width="1" />
+              <line x1="60" y1="145" x2="540" y2="145" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4" />
+              <line x1="60" y1="70" x2="540" y2="70" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4" />
+              <text x="46" y="224" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="end">1,00</text>
+              <text x="46" y="149" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="end">1,25</text>
+              <text x="46" y="74" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="end">1,50</text>
+
+              <!-- X axis labels -->
+              <text x="110" y="252" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">2024</text>
+              <text x="300" y="252" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">2025</text>
+              <text x="490" y="252" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" text-anchor="middle">2026</text>
+
+              <!-- Scale: 1.00 -> y=220, 1.50 -> y=70 (300px per 1.00 => 3px per 0.01) -->
+              <!-- Türkçe: 1.10 (y=190), 1.20 (y=160), 1.22 (y=154) -->
+              <polyline points="110,190 300,160 490,154" fill="none" stroke="#64748B" stroke-width="3" />
+              <circle cx="110" cy="190" r="6" fill="#64748B" />
+              <circle cx="300" cy="160" r="6" fill="#64748B" />
+              <circle cx="490" cy="154" r="6" fill="#94A3B8" />
+              <text x="110" y="210" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">1,10</text>
+              <text x="300" y="182" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">1,20</text>
+              <text x="510" y="158" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">1,22 TR</text>
+
+              <!-- Sosyal: 1.11 (y=187), 1.27 (y=139), 1.40 (y=100) -->
+              <polyline points="110,187 300,139 490,100" fill="none" stroke="#F97316" stroke-width="4" />
+              <circle cx="110" cy="187" r="7" fill="#F97316" />
+              <circle cx="300" cy="139" r="7" fill="#F97316" />
+              <circle cx="490" cy="100" r="13" fill="#F97316" fill-opacity="0.22" />
+              <circle cx="490" cy="100" r="7" fill="#F97316" />
+              <text x="110" y="172" fill="#F97316" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" text-anchor="middle">1,11</text>
+              <text x="300" y="124" fill="#F97316" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" text-anchor="middle">1,27</text>
+              <text x="510" y="104" fill="#F97316" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">1,40 SOS</text>
+            </svg>
+            <p style="font-size: 17px; color: #F8FAFC; margin-top: 8px;">
+              Sayısalcı, Sosyal'i bırakma: <span class="accent">3 yıldır</span> 1 neti Türkçeden fazla getirdi.
+            </p>
+          </div>
+        </div>
+
+        <footer class="meta-bottom">
+          <span>2027 YKS · @umutsahin.tr</span>
+          <span>Ağırlığı Türkçenin yarısı kadarken bu nasıl oldu? →</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- SLIDE 06 · LIGHT · NEDEN? STANDART SAPMA METAFORU -->
+    <div class="slide-wrapper">
+      <section class="slide-container slide-light" id="slide-6">
+        <header class="meta-top">
+          <span class="tag-accent">01 · ÇAN EĞRİSİ ETKİSİ</span>
+          <span>06 / 16</span>
+        </header>
+
+        <div class="slide-body" style="justify-content: space-between; padding: 12px 0;">
+          <div>
+            <h2 class="h2-scene">1 net, seni <span class="accent">kaç adayı geçtiysen</span> o kadar yükseltti.</h2>
+            <p class="sub-lead muted" style="margin-top: 8px;">2026'da son sınıf adaylarının çoğu Sosyal'de dar bir tepeye sıkıştı; Türkçe ise geniş dağıldı.</p>
+          </div>
+
+          <svg viewBox="0 0 1136 330" width="100%" height="330" aria-label="Sosyal ve Türkçe net dağılımı eğrileri">
+            <!-- Base net axis 0..40 (x: 80 to 1080 => 25px per 1 net) -->
+            <line x1="80" y1="275" x2="1080" y2="275" stroke="#CBD5E1" stroke-width="2" />
+            <text x="80" y="302" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">0</text>
+            <text x="330" y="302" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">10</text>
+            <text x="580" y="302" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">20</text>
+            <text x="830" y="302" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">30</text>
+            <text x="1080" y="302" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">40 net</text>
+
+            <!-- Türkçe wide curve (12..29 net => x: 380..805, peak around 20.5 => x=592) -->
+            <path d="M 180 275 C 300 273, 410 155, 592 155 C 774 155, 884 273, 1004 275 Z" fill="#64748B" fill-opacity="0.14" stroke="#475569" stroke-width="2.5" />
+            <!-- +1 net slice on Türkçe (x: 592 to 617) -->
+            <rect x="592" y="156" width="25" height="119" fill="#475569" fill-opacity="0.35" />
+            <text x="645" y="138" fill="#475569" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700">TÜRKÇE · 12–29 net</text>
+            <text x="645" y="158" fill="#475569" font-family="JetBrains Mono, monospace" font-size="12">+1 net = daha az aday</text>
+
+            <!-- Sosyal narrow tall curve (6..14 net => x: 230..430, peak around 10 => x=330) -->
+            <path d="M 155 275 C 235 274, 275 42, 330 42 C 385 42, 425 274, 505 275 Z" fill="#EA580C" fill-opacity="0.18" stroke="#EA580C" stroke-width="3.5" />
+            <!-- +1 net slice on Sosyal (x: 330 to 355) -->
+            <rect x="330" y="54" width="25" height="221" fill="#EA580C" fill-opacity="0.55" />
+            <text x="330" y="28" fill="#EA580C" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" text-anchor="middle">SOSYAL · 6–14 net</text>
+            <text x="390" y="92" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">+1 net = dev aday yığını</text>
+          </svg>
+        </div>
+
+        <footer class="meta-bottom">
+          <span>2027 YKS · @umutsahin.tr</span>
+          <span>Aynı dağılım farkı EA, SÖZ ve DİL'de de yaşandı. →</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- SLIDE 07 · LIGHT · EA, SÖZ VE DİL'DE AĞIRLIK SAPMASI (2026) -->
+    <div class="slide-wrapper">
+      <section class="slide-container slide-light" id="slide-7">
+        <header class="meta-top">
+          <span class="tag-accent">01 · EA · SÖZ · DİL (2026)</span>
+          <span>07 / 16</span>
+        </header>
+
+        <div class="slide-body" style="justify-content: space-evenly;">
+          <div>
+            <h2 class="h2-scene">Ağırlığından <span class="accent">fazla ve az</span> getirenler</h2>
+            <p class="sub-lead muted" style="margin-top: 8px;">EA'nın yarısı Mat + Edebiyat'tan, DİL'de YDT ağırlığının altında kaldı.</p>
+          </div>
+
+          <!-- Diverging Dumbbell Chart: Official Weight -> 2026 Real Contribution -->
+          <svg viewBox="0 0 1136 330" width="100%" height="330" aria-label="2026 EA SÖZ DİL ağırlık sapması">
+            <!-- Center zero-delta axis at x=600 (1% diff = 38px) -->
+            <line x1="600" y1="20" x2="600" y2="305" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 4" />
+            <text x="600" y="14" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">ÖSYM AĞIRLIĞI (0 SAPMA)</text>
+
+            <!-- Row 1: DİL · Temel Mat (+4.2) -->
+            <text x="0" y="64" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">DİL · Temel Matematik</text>
+            <text x="275" y="64" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">%13,2 → %17,4</text>
+            <rect x="600" y="45" width="160" height="26" rx="4" fill="#EA580C" />
+            <text x="774" y="63" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">+4,2 puan payı · 1,70/net</text>
+
+            <!-- Row 2: SÖZ · Felsefe Grubu (+3.9) -->
+            <text x="0" y="120" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">SÖZ · Felsefe Grubu</text>
+            <text x="275" y="120" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">%9,0 → %12,9</text>
+            <rect x="600" y="101" width="148" height="26" rx="4" fill="#EA580C" />
+            <text x="762" y="119" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">+3,9 · 4,05/net (en yüksek)</text>
+
+            <!-- Row 3: EA · Edebiyat (+2.1) -->
+            <text x="0" y="176" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">EA · Edebiyat</text>
+            <text x="275" y="176" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">%18,0 → %20,1</text>
+            <rect x="600" y="157" width="80" height="26" rx="4" fill="#EA580C" />
+            <text x="694" y="175" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">+2,1 · 3,16/net (AYT Mat %30,0)</text>
+
+            <!-- Row 4: SÖZ · Tarih-2 (+1.1) -->
+            <text x="0" y="232" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">SÖZ · Tarih-2</text>
+            <text x="275" y="232" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">%8,0 → %9,1</text>
+            <rect x="600" y="213" width="42" height="26" rx="4" fill="#EA580C" />
+            <text x="656" y="231" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">+1,1 · 3,12/net</text>
+
+            <!-- Row 5: DİL · YDT (-7.1) -->
+            <text x="0" y="288" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">DİL · YDT (80 soru)</text>
+            <text x="275" y="288" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">%60,0 → %52,9</text>
+            <rect x="330" y="269" width="270" height="26" rx="4" fill="#334155" />
+            <text x="614" y="287" fill="#475569" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">−7,1 · 2,58/net (TYT %47,1 oldu)</text>
+          </svg>
+        </div>
+
+        <footer class="meta-bottom">
+          <span>2027 YKS · @umutsahin.tr</span>
+          <span>Bir de hiç net yapmayan adayın puanı var: taban puan. →</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- SLIDE 08 · DARK · TABAN PUAN DÜŞÜŞÜ -->
+    <div class="slide-wrapper">
+      <section class="slide-container slide-dark" id="slide-8">
+        <header class="meta-top">
+          <span class="tag-accent">01 · TABAN PUAN (0 NET)</span>
+          <span>08 / 16</span>
+        </header>
+
+        <div class="slide-body" style="display: grid; grid-template-columns: 420px 1fr; gap: 56px; align-items: center;">
+          <div>
+            <div class="giant-metric accent">−11,1</div>
+            <h2 class="h3-scene" style="margin-top: 16px;">SAY taban puanı 2026'da sert düştü: 132,9 → 121,8.</h2>
+            <p class="sub-lead muted" style="margin-top: 12px; font-size: 18px;">
+              0 net bile o yılın adaylarına göre hesaplandı; taban her yıl değişti.
+            </p>
+          </div>
+
+          <div style="border-left: 1px solid #1E293B; padding-left: 48px;">
+            <svg viewBox="0 0 600 300" width="100%" height="300" aria-label="2024-2026 Taban Puan Eğilimi">
+              <!-- Year labels -->
+              <text x="90" y="28" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">2024</text>
+              <text x="280" y="28" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">2025</text>
+              <text x="470" y="28" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" text-anchor="middle">2026</text>
+
+              <!-- Grid lines -->
+              <line x1="90" y1="45" x2="90" y2="270" stroke="#1E293B" stroke-width="1" />
+              <line x1="280" y1="45" x2="280" y2="270" stroke="#1E293B" stroke-width="1" />
+              <line x1="470" y1="45" x2="470" y2="270" stroke="#1E293B" stroke-width="1" />
+
+              <!-- Scale: 135 -> y=60, 105 -> y=255 (6.5px per 1 pt) -->
+              <!-- EA: 132.3 (y=78), 129.3 (y=97), 123.6 (y=134) -->
+              <polyline points="90,78 280,97 470,134" fill="none" stroke="#64748B" stroke-width="2.5" />
+              <circle cx="470" cy="134" r="5" fill="#94A3B8" />
+              <text x="488" y="132" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">EA 123,6</text>
+
+              <!-- SÖZ: 130.4 (y=90), 129.6 (y=95), 122.8 (y=139) -->
+              <polyline points="90,90 280,95 470,139" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="4 3" />
+              <text x="488" y="152" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="12">SÖZ 122,8</text>
+
+              <!-- SAY: 133.3 (y=71), 132.9 (y=74), 121.8 (y=146) -->
+              <polyline points="90,71 280,74 470,146" fill="none" stroke="#F97316" stroke-width="4" />
+              <circle cx="90" cy="71" r="6" fill="#F97316" />
+              <circle cx="280" cy="74" r="6" fill="#F97316" />
+              <circle cx="470" cy="146" r="12" fill="#F97316" fill-opacity="0.22" />
+              <circle cx="470" cy="146" r="6" fill="#F97316" />
+              <text x="72" y="66" fill="#F97316" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="end">133,3</text>
+              <text x="280" y="58" fill="#F97316" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" text-anchor="middle">132,9</text>
+              <text x="488" y="176" fill="#F97316" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">SAY 121,8</text>
+
+              <!-- DİL: 110.6 (y=219), 105.9 (y=249), 109.7 (y=224) -->
+              <polyline points="90,219 280,249 470,224" fill="none" stroke="#94A3B8" stroke-width="2.5" />
+              <circle cx="90" cy="219" r="5" fill="#94A3B8" />
+              <circle cx="280" cy="249" r="5" fill="#94A3B8" />
+              <circle cx="470" cy="224" r="5" fill="#F8FAFC" />
+              <text x="72" y="223" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="end">110,6</text>
+              <text x="280" y="268" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">105,9</text>
+              <text x="488" y="228" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">DİL 109,7</text>
+            </svg>
+          </div>
+        </div>
+
+        <footer class="meta-bottom">
+          <span>2027 YKS · @umutsahin.tr</span>
+          <span>Şimdi asıl soru: netleri hangi konulardan toplayacağız? →</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- SLIDE 09 · LIGHT · TÜRKÇE (40 SORU) -->
+    <div class="slide-wrapper">
+      <section class="slide-container slide-light" id="slide-9">
+        <header class="meta-top">
+          <span class="tag-accent">02 · TÜRKÇE · SON 7 TYT</span>
+          <span>09 / 16</span>
+        </header>
+
+        <div class="slide-body" style="display: grid; grid-template-columns: 1fr 480px; gap: 56px; align-items: center;">
+          <div>
+            <h2 class="h2-scene">40 sorunun <span class="accent">25–26'sı</span> paragraftan geldi.</h2>
+            <p class="sub-lead muted" style="margin-top: 14px;">
+              Okuma toplamı yılda 32 soru (%80). Yazım ve dil bilgisinin toplamı ise sadece 8 soru.
+            </p>
+            <div class="mono" style="margin-top: 28px; font-size: 13px; line-height: 1.9; color: #0F172A;">
+              <div><span class="accent">■ 26</span> Paragraf (Anlam 21,7 · Yapı 3,9 · 7/7)</div>
+              <div><span style="color:#1E293B;">■ 06</span> Sözcük 3,9 + Cümle 2,3 (7/7)</div>
+              <div><span style="color:#64748B;">■ 04</span> Noktalama 2,0 + Yazım 2,0 (7/7)</div>
+              <div><span style="color:#94A3B8;">□ 04</span> Dil Bilgisi (Ögeler 1,3 · Yapı 1,0 · Türler 0,9 · Fiilimsi 0,6 · Ses 0,4)</div>
+            </div>
+          </div>
+
+          <!-- 10 x 4 Waffle Grid = 40 Questions -->
+          <svg viewBox="0 0 460 220" width="460" height="220" aria-label="40 Türkçe sorusu ızgarası">
+            <!-- Row 1 (1..10): Paragraf -->
+            <rect x="10" y="20" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="54" y="20" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="98" y="20" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="142" y="20" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="186" y="20" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="230" y="20" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="274" y="20" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="318" y="20" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="362" y="20" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="406" y="20" width="38" height="38" rx="6" fill="#EA580C" />
+            <!-- Row 2 (11..20): Paragraf -->
+            <rect x="10" y="64" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="54" y="64" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="98" y="64" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="142" y="64" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="186" y="64" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="230" y="64" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="274" y="64" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="318" y="64" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="362" y="64" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="406" y="64" width="38" height="38" rx="6" fill="#EA580C" />
+            <!-- Row 3 (21..30): 6 Paragraf + 4 Sözcük/Cümle -->
+            <rect x="10" y="108" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="54" y="108" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="98" y="108" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="142" y="108" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="186" y="108" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="230" y="108" width="38" height="38" rx="6" fill="#EA580C" />
+            <rect x="274" y="108" width="38" height="38" rx="6" fill="#0F172A" />
+            <rect x="318" y="108" width="38" height="38" rx="6" fill="#0F172A" />
+            <rect x="362" y="108" width="38" height="38" rx="6" fill="#0F172A" />
+            <rect x="406" y="108" width="38" height="38" rx="6" fill="#0F172A" />
+            <!-- Row 4 (31..40): 2 Sözcük/Cümle + 4 Yazım/Nokt + 4 Dil Bilgisi -->
+            <rect x="10" y="152" width="38" height="38" rx="6" fill="#0F172A" />
+            <rect x="54" y="152" width="38" height="38" rx="6" fill="#0F172A" />
+            <rect x="98" y="152" width="38" height="38" rx="6" fill="#64748B" />
+            <rect x="142" y="152" width="38" height="38" rx="6" fill="#64748B" />
+            <rect x="186" y="152" width="38" height="38" rx="6" fill="#64748B" />
+            <rect x="230" y="152" width="38" height="38" rx="6" fill="#64748B" />
+            <rect x="274" y="152" width="38" height="38" rx="6" fill="none" stroke="#94A3B8" stroke-width="2" />
+            <rect x="318" y="152" width="38" height="38" rx="6" fill="none" stroke="#94A3B8" stroke-width="2" />
+            <rect x="362" y="152" width="38" height="38" rx="6" fill="none" stroke="#94A3B8" stroke-width="2" />
+            <rect x="406" y="152" width="38" height="38" rx="6" fill="none" stroke="#94A3B8" stroke-width="2" />
+          </svg>
+        </div>
+
+        <footer class="meta-bottom">
+          <span>2027 YKS · @umutsahin.tr</span>
+          <span>Türkçe okumadan, Matematik ise çift kutuptan geldi. →</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- SLIDE 10 · DARK · TEMEL MATEMATİK (30 SORU) -->
+    <div class="slide-wrapper">
+      <section class="slide-container slide-dark" id="slide-10">
+        <header class="meta-top">
+          <span class="tag-accent">02 · TEMEL MATEMATİK · 30 SORU</span>
+          <span>10 / 16</span>
+        </header>
+
+        <div class="slide-body" style="justify-content: space-between; padding: 12px 0;">
+          <div>
+            <h2 class="h2-scene">İki dev kutup: <span class="accent">Problemler</span> ve <span style="color:#F8FAFC;">29 seyrek konu</span></h2>
+            <p class="sub-lead muted" style="margin-top: 8px;">Her biri yılda 1'den az sorulan 29 konu, toplamda problemler kadar soru getirdi.</p>
+          </div>
+
+          <!-- 3 Architectural Monoliths -->
+          <svg viewBox="0 0 1136 310" width="100%" height="310" aria-label="Temel Matematik 30 soru dağılımı">
+            <!-- Monolith 1: Problemler 10.3 -->
+            <rect x="40" y="34" width="320" height="190" rx="10" fill="#F97316" />
+            <text x="64" y="96" fill="#0C0F14" font-family="Space Grotesk, sans-serif" font-size="60" font-weight="700">10,3</text>
+            <text x="64" y="130" fill="#0C0F14" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="700">PROBLEMLER (7/7)</text>
+            <text x="64" y="164" fill="#0C0F14" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Yeni Nesil 2,4 · Sayı 1,4 · Yüzde 1,3</text>
+            <text x="64" y="186" fill="#0C0F14" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Oran 1,3 · Yaş 0,9 · Periyodik 0,9</text>
+            <text x="200" y="254" fill="#F97316" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" text-anchor="middle">11 ALT BAŞLIK · HER SINAVDA</text>
+
+            <!-- Monolith 2: 8 Düzenli Konu 8.9 -->
+            <rect x="408" y="60" width="320" height="164" rx="10" fill="#1E293B" />
+            <text x="432" y="116" fill="#F8FAFC" font-family="Space Grotesk, sans-serif" font-size="54" font-weight="700">8,9</text>
+            <text x="432" y="146" fill="#F8FAFC" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">8 DÜZENLİ KONU</text>
+            <text x="432" y="178" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11.5">Üslü 1,4 · Rasyonel 1,3 · İstatistik 1,1</text>
+            <text x="432" y="198" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11.5">Basamak 1,1 · Tek/Çift · Fonk · Olasılık</text>
+            <text x="568" y="254" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">YILDA 1,0–1,4 SORU</text>
+
+            <!-- Monolith 3: 29 Konu 10.6 -->
+            <rect x="776" y="28" width="320" height="196" rx="10" fill="#0C0F14" stroke="#F97316" stroke-width="3" stroke-dasharray="8 6" />
+            <text x="800" y="92" fill="#F97316" font-family="Space Grotesk, sans-serif" font-size="60" font-weight="700">10,6</text>
+            <text x="800" y="126" fill="#F8FAFC" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="700">29 SEYREK KONU (7/7)</text>
+            <text x="800" y="162" fill="#94A3B8" font-family="Space Grotesk, monospace" font-size="14">Her biri yılda 1'den az geliyor;</text>
+            <text x="800" y="184" fill="#94A3B8" font-family="Space Grotesk, monospace" font-size="14">ama toplamda problemler kadar.</text>
+            <text x="936" y="254" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" text-anchor="middle">UZUN KUYRUK TUZAĞI</text>
+          </svg>
+        </div>
+
+        <footer class="meta-bottom">
+          <span>2027 YKS · @umutsahin.tr</span>
+          <span>Geometride ise tablo tamamen tersine döndü: üç ünite yetti. →</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- SLIDE 11 · LIGHT · GEOMETRİ (10 SORU) -->
+    <div class="slide-wrapper">
+      <section class="slide-container slide-light" id="slide-11">
+        <header class="meta-top">
+          <span class="tag-accent">02 · GEOMETRİ · 10 SORU</span>
+          <span>11 / 16</span>
+        </header>
+
+        <div class="slide-body" style="justify-content: space-between; padding: 12px 0;">
+          <div>
+            <h2 class="h2-scene">10 sorunun <span class="accent">9–10'u</span> üç üniteden geldi.</h2>
+            <p class="sub-lead muted" style="margin-top: 8px;">Çember ve Daire (0,3) ile Dönüşümler (0,1) neredeyse hiç görünmedi.</p>
+          </div>
+
+          <svg viewBox="0 0 1136 310" width="100%" height="310" aria-label="Geometri 3 ana ünite dağılımı">
+            <!-- Tower 1: Üçgenler 4.6 -->
+            <rect x="60" y="34" width="300" height="210" rx="12" fill="#EA580C" />
+            <!-- Minimalist Triangle line-art -->
+            <polygon points="295,62 335,110 295,110" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" />
+            <text x="86" y="114" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="68" font-weight="700">4,6</text>
+            <text x="86" y="152" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700">Üçgenler · 7/7</text>
+            <text x="86" y="186" fill="#FFFFFF" fill-opacity="0.9" font-family="JetBrains Mono, monospace" font-size="13">Pisagor Teoremi (7 soru)</text>
+            <text x="86" y="208" fill="#FFFFFF" fill-opacity="0.9" font-family="JetBrains Mono, monospace" font-size="13">Benzerlik Uygulamaları (5)</text>
+
+            <!-- Tower 2: Dörtgenler & Çokgenler 3.1 -->
+            <rect x="418" y="96" width="300" height="148" rx="12" fill="#0F172A" />
+            <!-- Minimalist Polygon line-art -->
+            <polygon points="670,118 692,132 684,158 656,158 648,132" fill="none" stroke="#F97316" stroke-width="2.5" stroke-linejoin="round" />
+            <text x="444" y="160" fill="#F8FAFC" font-family="Space Grotesk, sans-serif" font-size="56" font-weight="700">3,1</text>
+            <text x="444" y="192" fill="#F8FAFC" font-family="Space Grotesk, sans-serif" font-size="19" font-weight="700">Dörtgen &amp; Çokgen · 7/7</text>
+            <text x="444" y="220" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">Çokgenler (7) · Dikdörtgen Alan (5)</text>
+
+            <!-- Tower 3: Uzay Geometri 2.0 -->
+            <rect x="776" y="140" width="300" height="104" rx="12" fill="#334155" />
+            <!-- Minimalist Prism line-art -->
+            <rect x="1020" y="160" width="24" height="28" fill="none" stroke="#F8FAFC" stroke-width="2" />
+            <rect x="1028" y="152" width="24" height="28" fill="none" stroke="#F8FAFC" stroke-width="2" />
+            <text x="802" y="196" fill="#F8FAFC" font-family="Space Grotesk, sans-serif" font-size="48" font-weight="700">2,0</text>
+            <text x="896" y="182" fill="#F97316" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700">Katı Cisimler · 7/7</text>
+            <text x="896" y="204" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="12">Dik Prizmalar: her yıl tam 2!</text>
+
+            <text x="568" y="286" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">
+              Parantez içindekiler 7 sınavdaki toplam soru · Çember 0,3 (2/7) · Dönüşümler 0,1 (1/7)
+            </text>
+          </svg>
+        </div>
+
+        <footer class="meta-bottom">
+          <span>2027 YKS · @umutsahin.tr</span>
+          <span>Sosyal Bilimler'de 20 soru dört derse bölündü. →</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- SLIDE 12 · LIGHT · SOSYAL BİLİMLER (20 SORU) -->
+    <div class="slide-wrapper">
+      <section class="slide-container slide-light" id="slide-12">
+        <header class="meta-top">
+          <span class="tag-accent">02 · SOSYAL BİLİMLER · 20 SORU</span>
+          <span>12 / 16</span>
+        </header>
+
+        <div class="slide-body" style="justify-content: space-between; padding: 10px 0;">
+          <div>
+            <h2 class="h2-scene">Dört ders, <span class="accent">net yoğunlaşmalar</span></h2>
+            <p class="sub-lead muted" style="margin-top: 6px;">Felsefenin 5 sorusundan 4'ü tek üniteden, Coğrafyanın yarısı Doğal Sistemlerden geldi.</p>
+          </div>
+
+          <!-- 4 Subject Columns (each total = 5 questions = 220px height => 44px per 1.0 question) -->
+          <svg viewBox="0 0 1136 330" width="100%" height="330" aria-label="Sosyal Bilimler 4 ders ünite dağılımı">
+            <!-- TARİH (x=40) -->
+            <text x="150" y="24" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700" text-anchor="middle">TARİH · 5</text>
+            <rect x="70" y="42" width="160" height="62" fill="#EA580C" />
+            <text x="150" y="78" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" text-anchor="middle">Millî Müc. 1,4</text>
+            <rect x="70" y="106" width="160" height="44" fill="#0F172A" />
+            <text x="150" y="133" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">İlk/Orta Türk 1,0</text>
+            <rect x="70" y="152" width="160" height="40" fill="#334155" />
+            <text x="150" y="177" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">İslamiyet 0,9</text>
+            <rect x="70" y="194" width="160" height="68" fill="#64748B" />
+            <text x="150" y="224" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Selçuklu/Osm. 1,1</text>
+            <text x="150" y="244" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">Atatürkçülük 0,6</text>
+
+            <!-- COĞRAFYA (x=310) -->
+            <text x="420" y="24" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700" text-anchor="middle">COĞRAFYA · 5</text>
+            <rect x="340" y="42" width="160" height="106" fill="#EA580C" />
+            <text x="420" y="90" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Doğal Sistemler</text>
+            <text x="420" y="112" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" text-anchor="middle">2,4 soru · 7/7</text>
+            <rect x="340" y="150" width="160" height="48" fill="#0F172A" />
+            <text x="420" y="179" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Beşerî Sist. 1,1</text>
+            <rect x="340" y="200" width="160" height="38" fill="#334155" />
+            <text x="420" y="224" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Çevre 0,9</text>
+            <rect x="340" y="240" width="160" height="22" fill="#94A3B8" />
+            <text x="420" y="255" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">Küresel 0,6</text>
+
+            <!-- FELSEFE (x=580) -->
+            <text x="690" y="24" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700" text-anchor="middle">FELSEFE · 5</text>
+            <rect x="610" y="42" width="160" height="176" fill="#EA580C" />
+            <text x="690" y="114" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Temel Konular</text>
+            <text x="690" y="134" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" text-anchor="middle">ve Problemler</text>
+            <text x="690" y="164" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700" text-anchor="middle">4,0 · 7/7</text>
+            <rect x="610" y="220" width="160" height="36" fill="#0F172A" />
+            <text x="690" y="243" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Tanıma 0,9</text>
+            <rect x="610" y="258" width="160" height="6" fill="#94A3B8" />
+
+            <!-- DİN KÜLTÜRÜ (x=850) -->
+            <text x="960" y="24" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700" text-anchor="middle">DİN KÜLTÜRÜ · 5</text>
+            <rect x="880" y="42" width="160" height="58" fill="#EA580C" />
+            <text x="960" y="75" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" text-anchor="middle">Allah-İnsan 1,3</text>
+            <rect x="880" y="102" width="160" height="40" fill="#0F172A" />
+            <text x="960" y="127" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Ahlak 0,9</text>
+            <rect x="880" y="144" width="160" height="28" fill="#334155" />
+            <text x="960" y="162" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">İbadet 0,6 · Bilgi 0,6</text>
+            <rect x="880" y="174" width="160" height="28" fill="#475569" />
+            <text x="960" y="192" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">Hz. Muhammed 0,6</text>
+            <rect x="880" y="204" width="160" height="58" fill="#CBD5E1" />
+            <text x="960" y="237" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">Diğer 7 ünite 1,1</text>
+
+            <text x="568" y="305" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">
+              Turuncu bloklar: her derste en yüksek getirili, 7/7 sınavda çıkan omurga üniteler.
+            </text>
+          </svg>
+        </div>
+
+        <footer class="meta-bottom">
+          <span>2027 YKS · @umutsahin.tr</span>
+          <span>Fen'de ise neredeyse her üniteden 1 soru geldi. →</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- SLIDE 13 · LIGHT · FEN BİLİMLERİ (20 SORU) -->
+    <div class="slide-wrapper">
+      <section class="slide-container slide-light" id="slide-13">
+        <header class="meta-top">
+          <span class="tag-accent">02 · FEN BİLİMLERİ · 20 SORU</span>
+          <span>13 / 16</span>
+        </header>
+
+        <div class="slide-body" style="justify-content: space-between; padding: 10px 0;">
+          <div>
+            <h2 class="h2-scene">Eşit dağıtılmış müfredat: <span class="accent">ünite başı ~1 soru</span></h2>
+            <p class="sub-lead muted" style="margin-top: 6px;">Turuncu işaretliler 7 sınavın tamamında çıktı; boşluk bırakmaya yer yok.</p>
+          </div>
+
+          <!-- 3-Column Horizontal Lollipop Matrix (bar width: 1.0 = 90px) -->
+          <svg viewBox="0 0 1136 330" width="100%" height="330" aria-label="Fizik Kimya Biyoloji ünite dağılımı">
+            <!-- Column 1: FİZİK (7) -->
+            <text x="0" y="22" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">FİZİK · 7 soru</text>
+            <line x1="270" y1="32" x2="270" y2="305" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4" />
+            <text x="270" y="320" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">1,0</text>
+
+            <text x="0" y="54" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Optik</text>
+            <line x1="180" y1="50" x2="297" y2="50" stroke="#EA580C" stroke-width="4" /><circle cx="297" cy="50" r="6" fill="#EA580C" />
+            <text x="312" y="54" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">1,3</text>
+
+            <text x="0" y="88" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Hareket ve Kuvvet</text>
+            <line x1="180" y1="84" x2="279" y2="84" stroke="#EA580C" stroke-width="4" /><circle cx="279" cy="84" r="6" fill="#EA580C" />
+            <text x="294" y="88" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">1,1</text>
+
+            <text x="0" y="122" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Isı ve Sıcaklık</text>
+            <line x1="180" y1="118" x2="270" y2="118" stroke="#EA580C" stroke-width="4" /><circle cx="270" cy="118" r="6" fill="#EA580C" />
+            <text x="285" y="122" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">1,0</text>
+
+            <text x="0" y="156" fill="#475569" font-family="Space Grotesk, sans-serif" font-size="13">Basınç ve Kaldırma</text>
+            <line x1="180" y1="152" x2="261" y2="152" stroke="#64748B" stroke-width="3" /><circle cx="261" cy="152" r="5" fill="#64748B" />
+            <text x="276" y="156" fill="#475569" font-family="JetBrains Mono, monospace" font-size="12">0,9</text>
+
+            <text x="0" y="190" fill="#475569" font-family="Space Grotesk, sans-serif" font-size="13">Madde ve Özellikleri</text>
+            <line x1="180" y1="186" x2="243" y2="186" stroke="#64748B" stroke-width="3" /><circle cx="243" cy="186" r="5" fill="#64748B" />
+            <text x="258" y="190" fill="#475569" font-family="JetBrains Mono, monospace" font-size="12">0,7</text>
+
+            <text x="0" y="224" fill="#475569" font-family="Space Grotesk, sans-serif" font-size="13">Dalgalar</text>
+            <line x1="180" y1="220" x2="243" y2="220" stroke="#64748B" stroke-width="3" /><circle cx="243" cy="220" r="5" fill="#64748B" />
+            <text x="258" y="224" fill="#475569" font-family="JetBrains Mono, monospace" font-size="12">0,7</text>
+
+            <text x="0" y="258" fill="#475569" font-family="Space Grotesk, sans-serif" font-size="13">Elektrostatik · Elk/Man</text>
+            <line x1="180" y1="254" x2="234" y2="254" stroke="#94A3B8" stroke-width="3" /><circle cx="234" cy="254" r="5" fill="#94A3B8" />
+            <text x="249" y="258" fill="#475569" font-family="JetBrains Mono, monospace" font-size="12">0,6 / 0,4</text>
+
+            <text x="0" y="292" fill="#94A3B8" font-family="Space Grotesk, sans-serif" font-size="13">Diğer 2 ünite</text>
+            <line x1="180" y1="288" x2="207" y2="288" stroke="#CBD5E1" stroke-width="3" /><circle cx="207" cy="288" r="5" fill="#94A3B8" />
+            <text x="222" y="292" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">0,3</text>
+
+            <!-- Column 2: KİMYA (7) -->
+            <text x="390" y="22" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">KİMYA · 7 soru</text>
+            <line x1="660" y1="32" x2="660" y2="305" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4" />
+            <text x="660" y="320" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">1,0</text>
+
+            <text x="390" y="54" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Kimyasal Türler</text>
+            <line x1="570" y1="50" x2="669" y2="50" stroke="#EA580C" stroke-width="4" /><circle cx="669" cy="50" r="6" fill="#EA580C" />
+            <text x="684" y="54" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">1,1</text>
+
+            <text x="390" y="88" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Karışımlar</text>
+            <line x1="570" y1="84" x2="669" y2="84" stroke="#EA580C" stroke-width="4" /><circle cx="669" cy="84" r="6" fill="#EA580C" />
+            <text x="684" y="88" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">1,1</text>
+
+            <text x="390" y="122" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Atom ve Periyodik</text>
+            <line x1="570" y1="118" x2="669" y2="118" stroke="#EA580C" stroke-width="4" /><circle cx="669" cy="118" r="6" fill="#EA580C" />
+            <text x="684" y="122" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">1,1</text>
+
+            <text x="390" y="156" fill="#475569" font-family="Space Grotesk, sans-serif" font-size="13">Maddenin Hâlleri</text>
+            <line x1="570" y1="152" x2="651" y2="152" stroke="#64748B" stroke-width="3" /><circle cx="651" cy="152" r="5" fill="#64748B" />
+            <text x="666" y="156" fill="#475569" font-family="JetBrains Mono, monospace" font-size="12">0,9</text>
+
+            <text x="390" y="190" fill="#475569" font-family="Space Grotesk, sans-serif" font-size="13">Asitler, Bazlar, Tuzlar</text>
+            <line x1="570" y1="186" x2="651" y2="186" stroke="#64748B" stroke-width="3" /><circle cx="651" cy="186" r="5" fill="#64748B" />
+            <text x="666" y="190" fill="#475569" font-family="JetBrains Mono, monospace" font-size="12">0,9</text>
+
+            <text x="390" y="224" fill="#475569" font-family="Space Grotesk, sans-serif" font-size="13">Temel Kanunlar</text>
+            <line x1="570" y1="220" x2="651" y2="220" stroke="#64748B" stroke-width="3" /><circle cx="651" cy="220" r="5" fill="#64748B" />
+            <text x="666" y="224" fill="#475569" font-family="JetBrains Mono, monospace" font-size="12">0,9</text>
+
+            <text x="390" y="258" fill="#475569" font-family="Space Grotesk, sans-serif" font-size="13">Kimya Bilimi</text>
+            <line x1="570" y1="254" x2="633" y2="254" stroke="#94A3B8" stroke-width="3" /><circle cx="633" cy="254" r="5" fill="#94A3B8" />
+            <text x="648" y="258" fill="#475569" font-family="JetBrains Mono, monospace" font-size="12">0,7</text>
+
+            <text x="390" y="292" fill="#94A3B8" font-family="Space Grotesk, sans-serif" font-size="13">Diğer 2 ünite</text>
+            <line x1="570" y1="288" x2="597" y2="288" stroke="#CBD5E1" stroke-width="3" /><circle cx="597" cy="288" r="5" fill="#94A3B8" />
+            <text x="612" y="292" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">0,3</text>
+
+            <!-- Column 3: BİYOLOJİ (6) -->
+            <text x="780" y="22" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">BİYOLOJİ · 6 soru</text>
+            <line x1="1050" y1="32" x2="1050" y2="265" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4" />
+            <text x="1050" y="280" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">1,0</text>
+
+            <text x="780" y="54" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Hücre (Zar &amp; Organel)</text>
+            <line x1="960" y1="50" x2="1077" y2="50" stroke="#EA580C" stroke-width="4" /><circle cx="1077" cy="50" r="6" fill="#EA580C" />
+            <text x="1092" y="54" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">1,3</text>
+
+            <text x="780" y="92" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Kalıtım (Soyağacı 6/7)</text>
+            <line x1="960" y1="88" x2="1050" y2="88" stroke="#EA580C" stroke-width="4" /><circle cx="1050" cy="88" r="6" fill="#EA580C" />
+            <text x="1065" y="92" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">1,0</text>
+
+            <text x="780" y="130" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Ekosistem Ekolojisi</text>
+            <line x1="960" y1="126" x2="1050" y2="126" stroke="#EA580C" stroke-width="4" /><circle cx="1050" cy="126" r="6" fill="#EA580C" />
+            <text x="1065" y="130" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">1,0</text>
+
+            <text x="780" y="168" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Hücre Bölünmeleri</text>
+            <line x1="960" y1="164" x2="1050" y2="164" stroke="#EA580C" stroke-width="4" /><circle cx="1050" cy="164" r="6" fill="#EA580C" />
+            <text x="1065" y="168" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">1,0</text>
+
+            <text x="780" y="206" fill="#475569" font-family="Space Grotesk, sans-serif" font-size="13">Yaşam Bilimi (Nükleik)</text>
+            <line x1="960" y1="202" x2="1041" y2="202" stroke="#64748B" stroke-width="3" /><circle cx="1041" cy="202" r="5" fill="#64748B" />
+            <text x="1056" y="206" fill="#475569" font-family="JetBrains Mono, monospace" font-size="12">0,9</text>
+
+            <text x="780" y="244" fill="#475569" font-family="Space Grotesk, sans-serif" font-size="13">Canlılar Dünyası</text>
+            <line x1="960" y1="240" x2="1041" y2="240" stroke="#64748B" stroke-width="3" /><circle cx="1041" cy="240" r="5" fill="#64748B" />
+            <text x="1056" y="244" fill="#475569" font-family="JetBrains Mono, monospace" font-size="12">0,9</text>
+          </svg>
+        </div>
+
+        <footer class="meta-bottom">
+          <span>2027 YKS · @umutsahin.tr</span>
+          <span>Şimdi tüm veriyi tek bir çarpıcı kırılmada toplayalım. →</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- SLIDE 14 · DARK · PARETO KIRILMASI (84 / 255 = 400 PUAN) -->
+    <div class="slide-wrapper">
+      <section class="slide-container slide-dark" id="slide-14">
+        <header class="meta-top">
+          <span class="tag-accent">ÖZET · PARETO KIRILMASI</span>
+          <span>14 / 16</span>
+        </header>
+
+        <div class="slide-body" style="display: grid; grid-template-columns: 470px 1fr; gap: 48px; align-items: center;">
+          <div>
+            <div style="display: flex; align-items: baseline; gap: 14px;">
+              <span class="giant-metric accent" style="font-size: 144px;">84</span>
+              <span class="mono muted" style="font-size: 40px;">/ 255</span>
+            </div>
+            <h2 class="h3-scene" style="margin-top: 14px;">
+              En çok soru gelen 84 konuyu tam yapmak <span class="accent">400 TYT puanına</span> yetti.
+            </h2>
+            <p class="mono muted" style="margin-top: 16px; font-size: 14px;">
+              Konuların %33'ü ≈ 88 net → 400 puan (7 yılın ortalaması)
+            </p>
+          </div>
+
+          <!-- 17 x 15 = 255-dot matrix (first 84 dots glowing amber, remaining 171 dim slate) -->
+          <div style="display: flex; justify-content: flex-end;">
+            <svg id="pareto-grid" viewBox="0 0 476 420" width="476" height="420" aria-label="255 konudan 84 konu matrisi"></svg>
+          </div>
+        </div>
+
+        <footer class="meta-bottom">
+          <span>2027 YKS · @umutsahin.tr</span>
+          <span>9 yıllık uzun dönem ortalaması ne söylüyor? →</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- SLIDE 15 · LIGHT · 9 YILLIK GERÇEK KATKI SAPMASI -->
+    <div class="slide-wrapper">
+      <section class="slide-container slide-light" id="slide-15">
+        <header class="meta-top">
+          <span class="tag-accent">EK · 9 YILLIK ORTALAMA (2018–2026)</span>
+          <span>15 / 16</span>
+        </header>
+
+        <div class="slide-body" style="justify-content: space-evenly;">
+          <div>
+            <h2 class="h2-scene">9 yılda kâğıt üstünden <span class="accent">en çok sapan</span> testler</h2>
+            <p class="sub-lead muted" style="margin-top: 8px;">Temel Matematik her alanda ağırlığının üstünde puan üretti; YDT ve Türkçe ise geride kaldı.</p>
+          </div>
+
+          <!-- Diverging delta bar chart centered on x=620 (1% = 38px) -->
+          <svg viewBox="0 0 1136 330" width="100%" height="330" aria-label="9 yıllık gerçek katkı sapmaları">
+            <line x1="620" y1="18" x2="620" y2="306" stroke="#0F172A" stroke-width="2" />
+            <text x="620" y="12" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">RESMİ AĞIRLIK (0)</text>
+
+            <!-- DİL · Temel Mat: %13,2 -> %17,1 (+3.9) -->
+            <text x="0" y="54" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">DİL · Temel Matematik</text>
+            <text x="275" y="54" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">%13,2 → %17,1</text>
+            <rect x="620" y="36" width="148" height="24" rx="4" fill="#EA580C" />
+            <text x="782" y="53" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">+3,9 puan payı</text>
+
+            <!-- TYT · Temel Mat: %33,0 -> %35,6 (+2.6) -->
+            <text x="0" y="102" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">TYT · Temel Matematik</text>
+            <text x="275" y="102" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">%33,0 → %35,6</text>
+            <rect x="620" y="84" width="99" height="24" rx="4" fill="#EA580C" />
+            <text x="733" y="101" fill="#EA580C" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">+2,6 (2022'de %43,0)</text>
+
+            <!-- SÖZ · Felsefe: %9,0 -> %10,9 (+1.9) -->
+            <text x="0" y="150" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">SÖZ · Felsefe Grubu</text>
+            <text x="275" y="150" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">%9,0 → %10,9</text>
+            <rect x="620" y="132" width="72" height="24" rx="4" fill="#EA580C" />
+            <text x="706" y="149" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">+1,9</text>
+
+            <!-- SÖZ · Tarih-2: %8,0 -> %9,9 (+1.9) -->
+            <text x="0" y="198" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">SÖZ · Tarih-2</text>
+            <text x="275" y="198" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">%8,0 → %9,9</text>
+            <rect x="620" y="180" width="72" height="24" rx="4" fill="#EA580C" />
+            <text x="706" y="197" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">+1,9</text>
+
+            <!-- TYT · Türkçe: %33,0 -> %31,3 (-1.7) -->
+            <text x="0" y="246" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">TYT · Türkçe</text>
+            <text x="275" y="246" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">%33,0 → %31,3</text>
+            <rect x="555" y="228" width="65" height="24" rx="4" fill="#475569" />
+            <text x="634" y="245" fill="#475569" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">−1,7</text>
+
+            <!-- DİL · YDT: %60,0 -> %51,8 (-8.2) -->
+            <text x="0" y="294" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">DİL · Yabancı Dil (YDT)</text>
+            <text x="275" y="294" fill="#475569" font-family="JetBrains Mono, monospace" font-size="13">%60,0 → %51,8</text>
+            <rect x="308" y="276" width="312" height="24" rx="4" fill="#0F172A" />
+            <text x="634" y="293" fill="#0F172A" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">−8,2 (TYT'den 8 puan kayıp)</text>
+          </svg>
+        </div>
+
+        <footer class="meta-bottom">
+          <span>2027 YKS · @umutsahin.tr</span>
+          <span>Son söz: geçen yılın uyarısı ve sonraki adım. →</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- SLIDE 16 · DARK · KAPANIŞ -->
+    <div class="slide-wrapper">
+      <section class="slide-container slide-dark" id="slide-16">
+        <header class="meta-top">
+          <span class="tag-accent">SONUÇ VE STRATEJİ</span>
+          <span>16 / 16</span>
+        </header>
+
+        <div class="slide-body" style="flex-direction: row; align-items: center; gap: 48px;">
+          <!-- Architectural Orange Accent Bar -->
+          <div style="width: 10px; height: 320px; background-color: #F97316; border-radius: 4px; flex-shrink: 0;"></div>
+
+          <div style="max-width: 940px;">
+            <h2 class="h2-scene" style="font-size: 64px; line-height: 1.05;">
+              Geçen yıl adayları eleyen <span class="accent">TYT'ydi.</span>
+            </h2>
+            <p class="sub-lead muted" style="margin-top: 24px; font-size: 26px; line-height: 1.45;">
+              Uzun metinler vakti çaldı. Deneme netlerini bu tablolarla puana çevir, eksik konunu bul.
+            </p>
+            <p class="mono accent" style="margin-top: 40px; font-size: 24px; font-weight: 700; letter-spacing: 0.03em;">
+              Uyanık olun. Takipte kalın. Güvende kalın.
+            </p>
+          </div>
+        </div>
+
+        <footer class="meta-bottom">
+          <span>2027 YKS · @umutsahin.tr</span>
+          <span>← Yukarı / Aşağı ok tuşlarıyla slaytlar arası geçiş</span>
+        </footer>
+      </section>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      // Populate Slide 14 Pareto 255-dot grid (17 cols x 15 rows, first 84 glowing amber)
+      var grid = document.getElementById('pareto-grid');
+      if (grid) {
+        var ns = 'http://www.w3.org/2000/svg';
+        var cols = 17, rows = 15, count = 0;
+        for (var r = 0; r < rows; r++) {
+          for (var c = 0; c < cols; c++) {
+            count++;
+            var dot = document.createElementNS(ns, 'circle');
+            dot.setAttribute('cx', 14 + c * 28);
+            dot.setAttribute('cy', 14 + r * 28);
+            dot.setAttribute('r', count <= 84 ? 8 : 6);
+            dot.setAttribute('fill', count <= 84 ? '#F97316' : '#1E293B');
+            grid.appendChild(dot);
+          }
+        }
+      }
+
+      // Responsive viewport scaling for screens narrower than 1320px
+      var wrappers = Array.prototype.slice.call(document.querySelectorAll('.slide-wrapper'));
+      function fitSlides() {
+        var avail = window.innerWidth - 32;
+        var scale = avail < 1280 ? Math.max(0.25, avail / 1280) : 1;
+        wrappers.forEach(function (w) {
+          w.style.transform = scale < 1 ? 'scale(' + scale + ')' : '';
+          w.style.height = (720 * scale) + 'px';
+        });
+      }
+      window.addEventListener('resize', fitSlides);
+      fitSlides();
+
+      // Keyboard navigation (Arrow keys / Space)
+      var current = 0;
+      function goTo(idx) {
+        if (idx < 0) idx = 0;
+        if (idx >= wrappers.length) idx = wrappers.length - 1;
+        current = idx;
+        wrappers[current].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

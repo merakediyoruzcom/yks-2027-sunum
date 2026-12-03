@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 YKS — Puan &amp; Eksik Konu Hesaplayıcısı (@umutsahin.tr)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg: #F8F7F4;
+      --surface: #FFFFFF;
+      --surface-subtle: #F1EFEA;
+      --border: #E2E8F0;
+      --ink: #0F172A;
+      --muted: #475569;
+      --accent: #EA580C;
+      --accent-soft: rgba(234, 88, 12, 0.10);
+
+      --dark-bg: #0C0F14;
+      --dark-surface: #141922;
+      --dark-border: #1E293B;
+      --dark-ink: #F8FAFC;
+      --dark-muted: #94A3B8;
+      --dark-accent: #F97316;
+      --dark-accent-soft: rgba(249, 115, 22, 0.16);
+
+      --font-sans: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .brand-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .brand-title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-top: 4px;
+    }
+
+    .brand-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Main Tabs */
+    .tabs {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Shared Controls Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn:hover { border-color: var(--accent); }
+
+    .seg-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .obp-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .field-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .num-input {
+      width: 72px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    .num-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #FFFFFF;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ink);
+      background: var(--surface-subtle);
+    }
+
+    /* Two Column Grid */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .calc-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .card-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Test Table Rows */
+    .test-head, .test-row {
+      display: grid;
+      grid-template-columns: 1.4fr 74px 74px 74px 86px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .test-head {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding-bottom: 8px;
+    }
+
+    .test-row {
+      padding: 9px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .test-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .test-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .net-pill {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px 4px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .pts-cell {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: right;
+      color: var(--accent);
+    }
+
+    @media (max-width: 600px) {
+      .test-head, .test-row {
+        grid-template-columns: 1.3fr 58px 58px 58px 70px;
+        gap: 6px;
+      }
+      .num-input { width: 56px; padding: 6px 4px; font-size: 13px; }
+    }
+
+    /* Dark Scorecard Panel */
+    .scorecard {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      border-radius: 16px;
+      padding: 24px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .score-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--dark-accent);
+      font-weight: 700;
+    }
+
+    .score-hero {
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin-top: 8px;
+      color: #FFFFFF;
+    }
+
+    .score-subgrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .substat-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--dark-muted);
+    }
+
+    .substat-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--dark-ink);
+    }
+
+    .section-block {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .block-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--dark-muted);
+      margin-bottom: 10px;
+    }
+
+    .year-compare {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .year-box {
+      background: var(--dark-surface);
+      border: 1px solid var(--dark-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .year-box.current {
+      border-color: var(--dark-accent);
+      background: var(--dark-accent-soft);
+    }
+
+    .year-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--dark-muted);
+    }
+
+    .year-val {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: #FFFFFF;
+    }
+
+    .year-ham {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--dark-muted);
+      margin-top: 2px;
+    }
+
+    /* Leverage List */
+    .leverage-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      background: var(--dark-surface);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .leverage-item strong { color: var(--dark-ink); }
+    .leverage-gain {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--dark-accent);
+    }
+
+    .callout-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--dark-accent);
+      background: var(--dark-accent-soft);
+      font-size: 12.5px;
+      color: #F8FAFC;
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* Stacked Contribution Bar */
+    .stack-bar {
+      display: flex;
+      height: 18px;
+      width: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--dark-surface);
+      margin-bottom: 10px;
+    }
+
+    .stack-seg { height: 100%; transition: width 0.2s ease; }
+
+    .stack-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--dark-muted);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 5px;
+    }
+
+    /* TAB 2: Pareto & Missing Topic Finder */
+    .pareto-top {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .pareto-top { grid-template-columns: 1fr; }
+    }
+
+    .pareto-dark {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--dark-surface);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0 10px;
+      border: 1px solid var(--dark-border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--dark-accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .priority-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .priority-row:first-child { border-top: none; padding-top: 0; }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .topic-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .topic-row {
+      display: grid;
+      grid-template-columns: 44px 130px 1.6fr 95px 76px 115px;
+      gap: 12px;
+      align-items: center;
+      padding: 11px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .topic-row.header {
+      border-top: none;
+      background: var(--surface-subtle);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .topic-row.done {
+      background: rgba(234, 88, 12, 0.04);
+      color: var(--muted);
+    }
+
+    .topic-row.done .topic-title {
+      text-decoration: line-through;
+    }
+
+    .topic-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .freq-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-align: center;
+      display: inline-block;
+    }
+
+    .freq-7 { background: var(--accent-soft); color: var(--accent); }
+    .freq-other { background: var(--surface-subtle); color: var(--muted); }
+
+    @media (max-width: 780px) {
+      .topic-row {
+        grid-template-columns: 34px 1fr 70px 70px;
+      }
+      .topic-col-ders, .topic-col-pts { display: none; }
+    }
+
+    .footnote {
+      margin-top: 28px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="brand-eyebrow">2027 YKS · @umutsahin.tr Veri Seti (2018–2026)</div>
+        <h1 class="brand-title">Puan &amp; Eksik Konu Hesaplayıcısı</h1>
+        <p class="brand-sub">Gerçek sınav katsayılarıyla netini puana çevir, 7/7 çıkan eksik konularını puan getirisine göre sırala.</p>
+      </div>
+      <nav class="tabs" aria-label="Araç Sekmeleri">
+        <button class="tab-btn active" data-tab="tab-score">1. Puan &amp; Kaldıraç</button>
+        <button class="tab-btn" data-tab="tab-topics">2. Eksik Konu Bulucu (Pareto)</button>
+      </nav>
+    </header>
+
+    <!-- Global Controls -->
+    <section class="controls-bar">
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <span class="mono" style="font-size:12px; color:var(--muted); font-weight:700;">PUAN TÜRÜ:</span>
+        <div class="seg-group" id="score-type-group">
+          <button class="seg-btn active" data-type="SAY">SAY</button>
+          <button class="seg-btn" data-type="EA">EA</button>
+          <button class="seg-btn" data-type="SOZ">SÖZ</button>
+          <button class="seg-btn" data-type="DIL">DİL</button>
+        </div>
+      </div>
+
+      <div class="obp-controls">
+        <label class="field-inline">
+          <span>Diploma Notu</span>
+          <input type="number" id="diploma-input" class="num-input" min="50" max="100" step="0.1" value="85" />
+        </label>
+        <label class="check-label">
+          <input type="checkbox" id="kirik-obp" />
+          <span>Kırık OBP (×0,5)</span>
+        </label>
+      </div>
+
+      <div class="action-btns">
+        <button class="btn-ghost" id="btn-sample">Örnek Deneme Doldur</button>
+        <button class="btn-ghost" id="btn-reset">Sıfırla</button>
+      </div>
+    </section>
+
+    <!-- TAB 1: SCORE CALCULATOR -->
+    <section id="tab-score" class="tab-panel active">
+      <div class="calc-grid">
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">TYT Testleri (120 Soru)</span>
+              <span class="card-badge">Net = D − Y÷4</span>
+            </div>
+            <div class="test-head">
+              <span>Test (Soru)</span>
+              <span style="text-align:center;">Doğru</span>
+              <span style="text-align:center;">Yanlış</span>
+              <span style="text-align:center;">Net</span>
+              <span style="text-align:right;">2026 Katkı</span>
+            </div>
+            <div id="tyt-rows"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title" id="ayt-card-title">AYT Testleri</span>
+              <span class="card-badge" id="ayt-card-badge">Alan Testleri</span>
+            </div>
+            <div class="test-head">
+              <span>Test (Soru)</span>
+              <span style="text-align:center;">Doğru</span>
+              <span style="text-align:center;">Yanlış</span>
+              <span style="text-align:center;">Net</span>
+              <span style="text-align:right;">2026 Katkı</span>
+            </div>
+            <div id="ayt-rows"></div>
+          </div>
+        </div>
+
+        <!-- Dark Live Scorecard -->
+        <aside class="scorecard" aria-live="polite">
+          <div class="score-label" id="sc-label">2026 KATSAYILARINA GÖRE SAY YERLEŞTİRME</div>
+          <div class="score-hero tabular" id="sc-yerlestirme">172,80</div>
+
+          <div class="score-subgrid">
+            <div>
+              <div class="substat-label">HAM PUAN</div>
+              <div class="substat-val" id="sc-ham">121,80</div>
+            </div>
+            <div>
+              <div class="substat-label">OBP KATKISI</div>
+              <div class="substat-val" id="sc-obp">+51,00</div>
+            </div>
+            <div>
+              <div class="substat-label">TOPLAM NET</div>
+              <div class="substat-val" id="sc-net">0,00</div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="block-title">AYNI NETLERLE 3 YILLIK KARŞILAŞTIRMA</div>
+            <div class="year-compare">
+              <div class="year-box">
+                <div class="year-tag">2024</div>
+                <div class="year-val" id="y-2024-yer">184,30</div>
+                <div class="year-ham" id="y-2024-ham">Ham: 133,30</div>
+              </div>
+              <div class="year-box">
+                <div class="year-tag">2025</div>
+                <div class="year-val" id="y-2025-yer">183,90</div>
+                <div class="year-ham" id="y-2025-ham">Ham: 132,90</div>
+              </div>
+              <div class="year-box current">
+                <div class="year-tag" style="color:var(--dark-accent); font-weight:700;">2026</div>
+                <div class="year-val" id="y-2026-yer">172,80</div>
+                <div class="year-ham" id="y-2026-ham">Ham: 121,80</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="block-title">EN YÜKSEK KALDIRAÇ (+1 NET ÖNERİSİ · 2026)</div>
+            <div id="leverage-list"></div>
+            <div class="callout-note" id="leverage-callout"></div>
+          </div>
+
+          <div class="section-block">
+            <div class="block-title">KAZANILAN PUAN DAĞILIMI (TEST KATKISI)</div>
+            <div class="stack-bar" id="stack-bar"></div>
+            <div class="stack-legend" id="stack-legend"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: TOPIC FINDER -->
+    <section id="tab-topics" class="tab-panel">
+      <div class="pareto-top">
+        <div class="pareto-dark">
+          <div>
+            <div class="score-label">PARETO HEDEFİ · 84 / 255 KONU ≈ 88 NET (400 TYT)</div>
+            <div style="display:flex; align-items:baseline; gap:12px; margin-top:10px;">
+              <span class="tabular" id="pareto-net" style="font-size:52px; font-weight:700; line-height:1;">0,0</span>
+              <span class="mono" style="font-size:18px; color:var(--dark-muted);">/ 88,0 hedef net</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="pareto-fill"></div>
+            </div>
+            <div class="mono" style="display:flex; justify-content:space-between; font-size:12px; color:var(--dark-muted);">
+              <span id="pareto-checked-count">0 konu tamamlandı</span>
+              <span id="pareto-pct">%0</span>
+            </div>
+          </div>
+          <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+            <span class="mono" style="font-size:12px; color:var(--dark-muted);">Seçimler tarayıcıda otomatik saklanır.</span>
+            <button class="btn-ghost" id="btn-clear-topics" style="background:var(--dark-surface); color:var(--dark-ink); border-color:var(--dark-border);">Seçimleri Temizle</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <span class="card-title">Öncelikli İlk 5 Eksik Konu</span>
+            <span class="card-badge" id="priority-badge">SAY · 2026 Puan Getirisine Göre</span>
+          </div>
+          <div id="priority-list"></div>
+        </div>
+      </div>
+
+      <div class="controls-bar" style="margin-bottom:16px;">
+        <div style="flex:1;">
+          <div class="filter-pills" id="subject-filters"></div>
+        </div>
+        <div class="seg-group" id="topic-sort-group">
+          <button class="seg-btn active" data-sort="roi">En Çok Soru (ROI)</button>
+          <button class="seg-btn" data-sort="freq7">Sadece 7/7 Çıkanlar</button>
+          <button class="seg-btn" data-sort="subject">Ders Sırası</button>
+        </div>
+      </div>
+
+      <div class="topic-table-wrap">
+        <div class="topic-row header">
+          <span>Durum</span>
+          <span class="topic-col-ders">Ders</span>
+          <span>Konu / Ünite</span>
+          <span style="text-align:center;">Ort. Soru</span>
+          <span style="text-align:center;">Sıklık</span>
+          <span class="topic-col-pts" style="text-align:right;">2026 Puan Değeri</span>
+        </div>
+        <div id="topic-rows"></div>
+      </div>
+    </section>
+
+    <footer class="footnote">
+      Hesaplama; 2024–2026 ÖSYM gerçekleşmiş test katsayıları ve taban puanları ile son 7 TYT (2020 ve 2023 hariç) soru dağılımı verilerine dayanır.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Exact verified constants from yks-2027-veri-seti.json
+      var TABAN = {
+        SAY: { 2024: 133.3, 2025: 132.9, 2026: 121.8 },
+        EA:  { 2024: 132.3, 2025: 129.3, 2026: 123.6 },
+        SOZ: { 2024: 130.4, 2025: 129.6, 2026: 122.8 },
+        DIL: { 2024: 110.6, 2025: 105.9, 2026: 109.7 }
+      };
+
+      var TESTS = {
+        SAY: [
+          { id: 'tyt_tr',  oturum: 'TYT', ad: 'Türkçe', soru: 40, agirlik: 13.2, coeff: { 2024: 1.10, 2025: 1.20, 2026: 1.22 }, color: '#334155' },
+          { id: 'tyt_sos', oturum: 'TYT', ad: 'Sosyal Bilimler', soru: 20, agirlik: 6.8, coeff: { 2024: 1.11, 2025: 1.27, 2026: 1.40 }, color: '#F97316' },
+          { id: 'tyt_mat', oturum: 'TYT', ad: 'Temel Matematik', soru: 40, agirlik: 13.2, coeff: { 2024: 1.10, 2025: 1.39, 2026: 1.45 }, color: '#EA580C' },
+          { id: 'tyt_fen', oturum: 'TYT', ad: 'Fen Bilimleri', soru: 20, agirlik: 6.8, coeff: { 2024: 1.19, 2025: 1.07, 2026: 1.16 }, color: '#64748B' },
+          { id: 'ayt_mat', oturum: 'AYT', ad: 'AYT Matematik', soru: 40, agirlik: 30.0, coeff: { 2024: 3.17, 2025: 2.89, 2026: 2.98 }, color: '#F8FAFC' },
+          { id: 'ayt_fiz', oturum: 'AYT', ad: 'Fizik', soru: 14, agirlik: 10.0, coeff: { 2024: 2.41, 2025: 2.46, 2026: 2.50 }, color: '#94A3B8' },
+          { id: 'ayt_kim', oturum: 'AYT', ad: 'Kimya', soru: 13, agirlik: 10.0, coeff: { 2024: 3.05, 2025: 2.53, 2026: 2.49 }, color: '#CBD5E1' },
+          { id: 'ayt_biy', oturum: 'AYT', ad: 'Biyoloji', soru: 13, agirlik: 10.0, coeff: { 2024: 2.49, 2025: 2.61, 2026: 2.58 }, color: '#475569' }
+        ],
+        EA: [
+          { id: 'tyt_tr',  oturum: 'TYT', ad: 'Türkçe', soru: 40, agirlik: 13.2, coeff: { 2024: 1.11, 2025: 1.17, 2026: 1.16 }, color: '#334155' },
+          { id: 'tyt_sos', oturum: 'TYT', ad: 'Sosyal Bilimler', soru: 20, agirlik: 6.8, coeff: { 2024: 1.12, 2025: 1.24, 2026: 1.33 }, color: '#FB923C' },
+          { id: 'tyt_mat', oturum: 'TYT', ad: 'Temel Matematik', soru: 40, agirlik: 13.2, coeff: { 2024: 1.12, 2025: 1.35, 2026: 1.38 }, color: '#EA580C' },
+          { id: 'tyt_fen', oturum: 'TYT', ad: 'Fen Bilimleri', soru: 20, agirlik: 6.8, coeff: { 2024: 1.20, 2025: 1.05, 2026: 1.10 }, color: '#64748B' },
+          { id: 'ayt_mat', oturum: 'AYT', ad: 'AYT Matematik', soru: 40, agirlik: 30.0, coeff: { 2024: 3.20, 2025: 2.83, 2026: 2.83 }, color: '#F8FAFC' },
+          { id: 'ayt_edb', oturum: 'AYT', ad: 'Edebiyat', soru: 24, agirlik: 18.0, coeff: { 2024: 2.76, 2025: 2.89, 2026: 3.16 }, color: '#F97316' },
+          { id: 'ayt_tar1', oturum: 'AYT', ad: 'Tarih-1', soru: 10, agirlik: 7.0, coeff: { 2024: 2.32, 2025: 2.48, 2026: 2.28 }, color: '#94A3B8' },
+          { id: 'ayt_cog1', oturum: 'AYT', ad: 'Coğrafya-1', soru: 6, agirlik: 5.0, coeff: { 2024: 2.48, 2025: 2.80, 2026: 2.46 }, color: '#475569' }
+        ],
+        SOZ: [
+          { id: 'tyt_tr',  oturum: 'TYT', ad: 'Türkçe', soru: 40, agirlik: 13.2, coeff: { 2024: 1.15, 2025: 1.11, 2026: 1.10 }, color: '#334155' },
+          { id: 'tyt_sos', oturum: 'TYT', ad: 'Sosyal Bilimler', soru: 20, agirlik: 6.8, coeff: { 2024: 1.16, 2025: 1.17, 2026: 1.27 }, color: '#FB923C' },
+          { id: 'tyt_mat', oturum: 'TYT', ad: 'Temel Matematik', soru: 40, agirlik: 13.2, coeff: { 2024: 1.16, 2025: 1.29, 2026: 1.32 }, color: '#EA580C' },
+          { id: 'tyt_fen', oturum: 'TYT', ad: 'Fen Bilimleri', soru: 20, agirlik: 6.8, coeff: { 2024: 1.24, 2025: 0.99, 2026: 1.05 }, color: '#64748B' },
+          { id: 'ayt_edb', oturum: 'AYT', ad: 'Edebiyat', soru: 24, agirlik: 18.0, coeff: { 2024: 2.85, 2025: 2.74, 2026: 3.02 }, color: '#F8FAFC' },
+          { id: 'ayt_tar1', oturum: 'AYT', ad: 'Tarih-1', soru: 10, agirlik: 7.0, coeff: { 2024: 2.40, 2025: 2.35, 2026: 2.18 }, color: '#94A3B8' },
+          { id: 'ayt_cog1', oturum: 'AYT', ad: 'Coğrafya-1', soru: 6, agirlik: 5.0, coeff: { 2024: 2.55, 2025: 2.65, 2026: 2.34 }, color: '#CBD5E1' },
+          { id: 'ayt_tar2', oturum: 'AYT', ad: 'Tarih-2', soru: 11, agirlik: 8.0, coeff: { 2024: 2.95, 2025: 3.73, 2026: 3.12 }, color: '#475569' },
+          { id: 'ayt_cog2', oturum: 'AYT', ad: 'Coğrafya-2', soru: 11, agirlik: 8.0, coeff: { 2024: 2.63, 2025: 2.43, 2026: 2.83 }, color: '#1E293B' },
+          { id: 'ayt_fel', oturum: 'AYT', ad: 'Felsefe Grubu', soru: 12, agirlik: 9.0, coeff: { 2024: 3.59, 2025: 3.69, 2026: 4.05 }, color: '#F97316' },
+          { id: 'ayt_din', oturum: 'AYT', ad: 'Din / İlave Felsefe', soru: 6, agirlik: 5.0, coeff: { 2024: 2.92, 2025: 2.32, 2026: 1.92 }, color: '#64748B' }
+        ],
+        DIL: [
+          { id: 'tyt_tr',  oturum: 'TYT', ad: 'Türkçe', soru: 40, agirlik: 13.2, coeff: { 2024: 1.49, 2025: 1.51, 2026: 1.41 }, color: '#334155' },
+          { id: 'tyt_sos', oturum: 'TYT', ad: 'Sosyal Bilimler', soru: 20, agirlik: 6.8, coeff: { 2024: 1.50, 2025: 1.60, 2026: 1.63 }, color: '#FB923C' },
+          { id: 'tyt_mat', oturum: 'TYT', ad: 'Temel Matematik', soru: 40, agirlik: 13.2, coeff: { 2024: 1.49, 2025: 1.74, 2026: 1.70 }, color: '#EA580C' },
+          { id: 'tyt_fen', oturum: 'TYT', ad: 'Fen Bilimleri', soru: 20, agirlik: 6.8, coeff: { 2024: 1.61, 2025: 1.35, 2026: 1.34 }, color: '#64748B' },
+          { id: 'ydt',     oturum: 'YDT', ad: 'Yabancı Dil (YDT)', soru: 80, agirlik: 60.0, coeff: { 2024: 2.60, 2025: 2.56, 2026: 2.58 }, color: '#F8FAFC' }
+        ]
+      };
+
+      var TOPICS = [
+        // Türkçe (40)
+        { id: 'tr-1', ders: 'Türkçe', tytTestId: 'tyt_tr', ad: 'Paragrafta Anlam', ort: 21.7, siklik: '7/7' },
+        { id: 'tr-2', ders: 'Türkçe', tytTestId: 'tyt_tr', ad: 'Paragrafın Yapısı', ort: 3.9, siklik: '7/7' },
+        { id: 'tr-3', ders: 'Türkçe', tytTestId: 'tyt_tr', ad: 'Sözcükte Anlam', ort: 3.9, siklik: '7/7' },
+        { id: 'tr-4', ders: 'Türkçe', tytTestId: 'tyt_tr', ad: 'Cümlede Anlam', ort: 2.3, siklik: '7/7' },
+        { id: 'tr-5', ders: 'Türkçe', tytTestId: 'tyt_tr', ad: 'Noktalama İşaretleri', ort: 2.0, siklik: '7/7' },
+        { id: 'tr-6', ders: 'Türkçe', tytTestId: 'tyt_tr', ad: 'Yazım Kuralları', ort: 2.0, siklik: '7/7' },
+        { id: 'tr-7', ders: 'Türkçe', tytTestId: 'tyt_tr', ad: 'Cümlenin Ögeleri', ort: 1.3, siklik: '6/7' },
+        { id: 'tr-8', ders: 'Türkçe', tytTestId: 'tyt_tr', ad: 'Yapı Bilgisi (kök ve ekler)', ort: 1.0, siklik: '5/7' },
+        { id: 'tr-9', ders: 'Türkçe', tytTestId: 'tyt_tr', ad: 'Sözcük Türleri ve Tamlamalar', ort: 0.9, siklik: '4/7' },
+        { id: 'tr-10', ders: 'Türkçe', tytTestId: 'tyt_tr', ad: 'Fiilimsiler', ort: 0.6, siklik: '4/7' },
+        { id: 'tr-11', ders: 'Türkçe', tytTestId: 'tyt_tr', ad: 'Ses Bilgisi', ort: 0.4, siklik: '3/7' },
+        { id: 'tr-12', ders: 'Türkçe', tytTestId: 'tyt_tr', ad: 'Cümle Türleri', ort: 0.1, siklik: '1/7' },
+        // Temel Matematik (30)
+        { id: 'mat-1', ders: 'Temel Matematik', tytTestId: 'tyt_mat', ad: 'Yeni Nesil (Rutin Olmayan) Problemler', ort: 2.4, siklik: '6/7' },
+        { id: 'mat-2', ders: 'Temel Matematik', tytTestId: 'tyt_mat', ad: 'Sayı Problemleri', ort: 1.4, siklik: '6/7' },
+        { id: 'mat-3', ders: 'Temel Matematik', tytTestId: 'tyt_mat', ad: 'Yüzde Problemleri', ort: 1.3, siklik: '7/7' },
+        { id: 'mat-4', ders: 'Temel Matematik', tytTestId: 'tyt_mat', ad: 'Oran-Orantı Problemleri', ort: 1.3, siklik: '4/7' },
+        { id: 'mat-5', ders: 'Temel Matematik', tytTestId: 'tyt_mat', ad: 'Yaş Problemleri', ort: 0.9, siklik: '6/7' },
+        { id: 'mat-6', ders: 'Temel Matematik', tytTestId: 'tyt_mat', ad: 'Periyodik Problemler', ort: 0.9, siklik: '5/7' },
+        { id: 'mat-7', ders: 'Temel Matematik', tytTestId: 'tyt_mat', ad: 'Hareket Problemleri', ort: 0.7, siklik: '5/7' },
+        { id: 'mat-8', ders: 'Temel Matematik', tytTestId: 'tyt_mat', ad: 'Kombinasyon Problemleri', ort: 0.6, siklik: '3/7' },
+        { id: 'mat-9', ders: 'Temel Matematik', tytTestId: 'tyt_mat', ad: 'Küme Problemleri', ort: 0.4, siklik: '2/7' },
+        { id: 'mat-10', ders: 'Temel Matematik', tytTestId: 'tyt_mat', ad: 'Kesir Problemleri', ort: 0.3, siklik: '2/7' },
+        { id: 'mat-11', ders: 'Temel Matematik', tytTestId: 'tyt_mat', ad: 'Kâr-Zarar Problemleri', ort: 0.1, siklik: '1/7' },
+        { id: 'mat-12', ders: 'Temel Matematik', tytTestId: 'tyt_mat', ad: 'Üslü İfadeler', ort: 1.4, siklik: '7/7' },
+        { id: 'mat-13', ders: 'Temel Matematik', tytTestId: 'tyt_mat', ad: 'Rasyonel Sayılar', ort: 1.3, siklik: '6/7' },
+        { id: 'mat-14', ders: 'Temel Matematik', tytTestId: 'tyt_mat', ad: 'Merkezi Eğilim ve Yayılım Ölçüleri', ort: 1.1, siklik: '7/7' },
+        { id: 'mat-15', ders: 'Temel Matematik', tytTestId: 'tyt_mat', ad: 'Sayı Basamakları', ort: 1.1, siklik: '5/7' },
+        { id: 'mat-16', ders: 'Temel Matematik', tytTestId: 'tyt_mat', ad: 'Tek ve Çift Sayılar', ort: 1.0, siklik: '7/7' },
+        { id: 'mat-17', ders: 'Temel Matematik', tytTestId: 'tyt_mat', ad: 'Fonksiyon Grafikleri', ort: 1.0, siklik: '7/7' },
+        { id: 'mat-18', ders: 'Temel Matematik', tytTestId: 'tyt_mat', ad: 'Basit Olayların Olasılığı', ort: 1.0, siklik: '7/7' },
+        { id: 'mat-19', ders: 'Temel Matematik', tytTestId: 'tyt_mat', ad: 'İki Bilinmeyenli Denklemler', ort: 1.0, siklik: '5/7' },
+        { id: 'mat-20', ders: 'Temel Matematik', tytTestId: 'tyt_mat', ad: 'Diğer 29 konu (her biri yılda <1)', ort: 10.6, siklik: '7/7' },
+        // Geometri (10)
+        { id: 'geo-1', ders: 'Geometri', tytTestId: 'tyt_mat', ad: 'Üçgenler (Pisagor 7 · Benzerlik 5)', ort: 4.6, siklik: '7/7' },
+        { id: 'geo-2', ders: 'Geometri', tytTestId: 'tyt_mat', ad: 'Dörtgenler ve Çokgenler (Çokgen 7 · Alan 5)', ort: 3.1, siklik: '7/7' },
+        { id: 'geo-3', ders: 'Geometri', tytTestId: 'tyt_mat', ad: 'Uzay Geometri (Dik Prizmalar 14)', ort: 2.0, siklik: '7/7' },
+        { id: 'geo-4', ders: 'Geometri', tytTestId: 'tyt_mat', ad: 'Çember ve Daire', ort: 0.3, siklik: '2/7' },
+        { id: 'geo-5', ders: 'Geometri', tytTestId: 'tyt_mat', ad: 'Dönüşümler', ort: 0.1, siklik: '1/7' },
+        // Tarih (5)
+        { id: 'tar-1', ders: 'Tarih', tytTestId: 'tyt_sos', ad: 'Millî Mücadele', ort: 1.4, siklik: '7/7' },
+        { id: 'tar-2', ders: 'Tarih', tytTestId: 'tyt_sos', ad: 'Selçuklu ve Osmanlı (6 ünite)', ort: 1.1, siklik: '7/7' },
+        { id: 'tar-3', ders: 'Tarih', tytTestId: 'tyt_sos', ad: 'İlk ve Orta Çağlarda Türk Dünyası', ort: 1.0, siklik: '7/7' },
+        { id: 'tar-4', ders: 'Tarih', tytTestId: 'tyt_sos', ad: 'Türklerin İslamiyet’i Kabulü', ort: 0.9, siklik: '6/7' },
+        { id: 'tar-5', ders: 'Tarih', tytTestId: 'tyt_sos', ad: 'Atatürkçülük ve Türk İnkılabı', ort: 0.6, siklik: '4/7' },
+        // Coğrafya (5)
+        { id: 'cog-1', ders: 'Coğrafya', tytTestId: 'tyt_sos', ad: 'Doğal Sistemler', ort: 2.4, siklik: '7/7' },
+        { id: 'cog-2', ders: 'Coğrafya', tytTestId: 'tyt_sos', ad: 'Beşerî Sistemler', ort: 1.1, siklik: '7/7' },
+        { id: 'cog-3', ders: 'Coğrafya', tytTestId: 'tyt_sos', ad: 'Çevre ve Toplum', ort: 0.9, siklik: '6/7' },
+        { id: 'cog-4', ders: 'Coğrafya', tytTestId: 'tyt_sos', ad: 'Küresel Ortam: Bölgeler ve Ülkeler', ort: 0.6, siklik: '4/7' },
+        // Felsefe (5)
+        { id: 'fel-1', ders: 'Felsefe', tytTestId: 'tyt_sos', ad: 'Felsefenin Temel Konuları ve Problemleri', ort: 4.0, siklik: '7/7' },
+        { id: 'fel-2', ders: 'Felsefe', tytTestId: 'tyt_sos', ad: 'Felsefeyi Tanıma', ort: 0.9, siklik: '6/7' },
+        { id: 'fel-3', ders: 'Felsefe', tytTestId: 'tyt_sos', ad: 'MÖ 6. – MS 2. Yüzyıl Felsefesi', ort: 0.1, siklik: '1/7' },
+        // Din Kültürü (5)
+        { id: 'din-1', ders: 'Din Kültürü', tytTestId: 'tyt_sos', ad: 'Allah İnsan İlişkisi', ort: 1.3, siklik: '7/7' },
+        { id: 'din-2', ders: 'Din Kültürü', tytTestId: 'tyt_sos', ad: 'Diğer 7 ünite', ort: 1.1, siklik: '5/7' },
+        { id: 'din-3', ders: 'Din Kültürü', tytTestId: 'tyt_sos', ad: 'Ahlaki Tutum ve Davranışlar', ort: 0.9, siklik: '5/7' },
+        { id: 'din-4', ders: 'Din Kültürü', tytTestId: 'tyt_sos', ad: 'İslam ve İbadet', ort: 0.6, siklik: '4/7' },
+        { id: 'din-5', ders: 'Din Kültürü', tytTestId: 'tyt_sos', ad: 'Bilgi ve İnanç', ort: 0.6, siklik: '3/7' },
+        { id: 'din-6', ders: 'Din Kültürü', tytTestId: 'tyt_sos', ad: 'Kur’an’a Göre Hz. Muhammed', ort: 0.6, siklik: '3/7' },
+        // Fizik (7)
+        { id: 'fiz-1', ders: 'Fizik', tytTestId: 'tyt_fen', ad: 'Optik', ort: 1.3, siklik: '7/7' },
+        { id: 'fiz-2', ders: 'Fizik', tytTestId: 'tyt_fen', ad: 'Hareket ve Kuvvet', ort: 1.1, siklik: '7/7' },
+        { id: 'fiz-3', ders: 'Fizik', tytTestId: 'tyt_fen', ad: 'Isı ve Sıcaklık', ort: 1.0, siklik: '7/7' },
+        { id: 'fiz-4', ders: 'Fizik', tytTestId: 'tyt_fen', ad: 'Basınç ve Kaldırma Kuvveti', ort: 0.9, siklik: '6/7' },
+        { id: 'fiz-5', ders: 'Fizik', tytTestId: 'tyt_fen', ad: 'Madde ve Özellikleri', ort: 0.7, siklik: '5/7' },
+        { id: 'fiz-6', ders: 'Fizik', tytTestId: 'tyt_fen', ad: 'Dalgalar', ort: 0.7, siklik: '5/7' },
+        { id: 'fiz-7', ders: 'Fizik', tytTestId: 'tyt_fen', ad: 'Elektrostatik', ort: 0.6, siklik: '4/7' },
+        { id: 'fiz-8', ders: 'Fizik', tytTestId: 'tyt_fen', ad: 'Elektrik ve Manyetizma', ort: 0.4, siklik: '3/7' },
+        { id: 'fiz-9', ders: 'Fizik', tytTestId: 'tyt_fen', ad: 'Diğer 2 ünite', ort: 0.3, siklik: '2/7' },
+        // Kimya (7)
+        { id: 'kim-1', ders: 'Kimya', tytTestId: 'tyt_fen', ad: 'Kimyasal Türler Arası Etkileşimler', ort: 1.1, siklik: '7/7' },
+        { id: 'kim-2', ders: 'Kimya', tytTestId: 'tyt_fen', ad: 'Karışımlar', ort: 1.1, siklik: '7/7' },
+        { id: 'kim-3', ders: 'Kimya', tytTestId: 'tyt_fen', ad: 'Atom ve Periyodik Sistem', ort: 1.1, siklik: '7/7' },
+        { id: 'kim-4', ders: 'Kimya', tytTestId: 'tyt_fen', ad: 'Maddenin Hâlleri', ort: 0.9, siklik: '6/7' },
+        { id: 'kim-5', ders: 'Kimya', tytTestId: 'tyt_fen', ad: 'Asitler, Bazlar ve Tuzlar', ort: 0.9, siklik: '6/7' },
+        { id: 'kim-6', ders: 'Kimya', tytTestId: 'tyt_fen', ad: 'Kimyanın Temel Kanunları', ort: 0.9, siklik: '6/7' },
+        { id: 'kim-7', ders: 'Kimya', tytTestId: 'tyt_fen', ad: 'Kimya Bilimi', ort: 0.7, siklik: '5/7' },
+        { id: 'kim-8', ders: 'Kimya', tytTestId: 'tyt_fen', ad: 'Diğer 2 ünite', ort: 0.3, siklik: '2/7' },
+        // Biyoloji (6)
+        { id: 'biy-1', ders: 'Biyoloji', tytTestId: 'tyt_fen', ad: 'Hücre (Prokaryot/Ökaryot · Hücre Zarı)', ort: 1.3, siklik: '7/7' },
+        { id: 'biy-2', ders: 'Biyoloji', tytTestId: 'tyt_fen', ad: 'Kalıtımın Genel İlkeleri (Soyağacı · Eşeye bağlı)', ort: 1.0, siklik: '7/7' },
+        { id: 'biy-3', ders: 'Biyoloji', tytTestId: 'tyt_fen', ad: 'Ekosistem Ekolojisi (Madde ve Enerji Akışı)', ort: 1.0, siklik: '7/7' },
+        { id: 'biy-4', ders: 'Biyoloji', tytTestId: 'tyt_fen', ad: 'Hücre Bölünmeleri (Mayoz · Mitoz · Eşeysiz)', ort: 1.0, siklik: '7/7' },
+        { id: 'biy-5', ders: 'Biyoloji', tytTestId: 'tyt_fen', ad: 'Yaşam Bilimi Biyoloji (Nükleik Asit · Lipit)', ort: 0.9, siklik: '6/7' },
+        { id: 'biy-6', ders: 'Biyoloji', tytTestId: 'tyt_fen', ad: 'Canlılar Dünyası (Mantarlar · Sınıflandırma)', ort: 0.9, siklik: '6/7' }
+      ];
+
+      var SUBJECTS = ['Tümü', 'Türkçe', 'Temel Matematik', 'Geometri', 'Tarih', 'Coğrafya', 'Felsefe', 'Din Kültürü', 'Fizik', 'Kimya', 'Biyoloji'];
+
+      // State
+      var scoreType = 'SAY';
+      var inputs = {}; // { testId: { d: 0, y: 0 } }
+      var topicFilter = 'Tümü';
+      var topicSort = 'roi';
+      var completedTopics = {};
+
+      try {
+        var saved = localStorage.getItem('yks2027_topics_v1');
+        if (saved) completedTopics = JSON.parse(saved) || {};
+      } catch (e) {}
+
+      function fmt(n) {
+        return n.toFixed(2).replace('.', ',');
+      }
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function getLabel(type) {
+        return type === 'SOZ' ? 'SÖZ' : type === 'DIL' ? 'DİL' : type;
+      }
+
+      function getTestCoeff2026(type, testId) {
+        var list = TESTS[type];
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === testId) return list[i].coeff[2026];
+        }
+        return 0;
+      }
+
+      function getInput(id) {
+        if (!inputs[id]) inputs[id] = { d: 0, y: 0 };
+        return inputs[id];
+      }
+
+      function calcNet(id) {
+        var item = getInput(id);
+        return item.d - item.y / 4;
+      }
+
+      function calcOBP() {
+        var dip = parseFloat(document.getElementById('diploma-input').value);
+        if (isNaN(dip)) dip = 0;
+        dip = clamp(dip, 0, 100);
+        var kirik = document.getElementById('kirik-obp').checked;
+        return dip * 5 * 0.12 * (kirik ? 0.5 : 1);
+      }
+
+      function renderTestRows() {
+        var list = TESTS[scoreType];
+        var tytBox = document.getElementById('tyt-rows');
+        var aytBox = document.getElementById('ayt-rows');
+        tytBox.innerHTML = '';
+        aytBox.innerHTML = '';
+
+        document.getElementById('ayt-card-title').textContent = scoreType === 'DIL' ? 'YDT Testi (80 Soru)' : 'AYT Testleri (80 Soru)';
+        document.getElementById('ayt-card-badge').textContent = getLabel(scoreType) + ' Puan Türü';
+
+        list.forEach(function (t) {
+          var st = getInput(t.id);
+          var row = document.createElement('div');
+          row.className = 'test-row';
+          row.innerHTML =
+            '<div><span class="test-name">' + t.ad + '</span><span class="test-meta">' + t.soru + ' soru · %' + t.agirlik.toFixed(1).replace('.', ',') + ' · 1 net=' + fmt(t.coeff[2026]) + '</span></div>' +
+            '<input type="number" class="num-input inp-d" data-id="' + t.id + '" min="0" max="' + t.soru + '" value="' + st.d + '" aria-label="' + t.ad + ' doğru" />' +
+            '<input type="number" class="num-input inp-y" data-id="' + t.id + '" min="0" max="' + t.soru + '" value="' + st.y + '" aria-label="' + t.ad + ' yanlış" />' +
+            '<div class="net-pill" id="net-' + t.id + '">0,00</div>' +
+            '<div class="pts-cell" id="pts-' + t.id + '">+0,00</div>';
+
+          if (t.oturum === 'TYT') tytBox.appendChild(row);
+          else aytBox.appendChild(row);
+        });
+
+        document.querySelectorAll('.inp-d, .inp-y').forEach(function (el) {
+          el.addEventListener('input', function () {
+            var id = el.getAttribute('data-id');
+            var test = TESTS[scoreType].find(function (x) { return x.id === id; });
+            var dEl = document.querySelector('.inp-d[data-id="' + id + '"]');
+            var yEl = document.querySelector('.inp-y[data-id="' + id + '"]');
+            var d = Math.max(0, Math.floor(Number(dEl.value) || 0));
+            var y = Math.max(0, Math.floor(Number(yEl.value) || 0));
+            if (d > test.soru) d = test.soru;
+            if (d + y > test.soru) y = test.soru - d;
+            dEl.value = d;
+            yEl.value = y;
+            inputs[id] = { d: d, y: y };
+            updateScorecard();
+          });
+        });
+
+        updateScorecard();
+      }
+
+      function updateScorecard() {
+        var list = TESTS[scoreType];
+        var obp = calcOBP();
+        var totalNet = 0;
+        var sum2024 = TABAN[scoreType][2024];
+        var sum2025 = TABAN[scoreType][2025];
+        var sum2026 = TABAN[scoreType][2026];
+        var earnedTotal = 0;
+        var segs = [];
+
+        list.forEach(function (t) {
+          var net = calcNet(t.id);
+          totalNet += net;
+          var p26 = net * t.coeff[2026];
+          sum2024 += net * t.coeff[2024];
+          sum2025 += net * t.coeff[2025];
+          sum2026 += p26;
+          if (p26 > 0) {
+            earnedTotal += p26;
+            segs.push({ ad: t.ad, val: p26, color: t.color });
+          }
+
+          var netEl = document.getElementById('net-' + t.id);
+          var ptsEl = document.getElementById('pts-' + t.id);
+          if (netEl) netEl.textContent = fmt(net);
+          if (ptsEl) ptsEl.textContent = (p26 >= 0 ? '+' : '') + fmt(p26);
+        });
+
+        var ham24 = clamp(sum2024, 100, 500);
+        var ham25 = clamp(sum2025, 100, 500);
+        var ham26 = clamp(sum2026, 100, 500);
+
+        document.getElementById('sc-label').textContent = '2026 KATSAYILARINA GÖRE ' + getLabel(scoreType) + ' YERLEŞTİRME';
+        document.getElementById('sc-yerlestirme').textContent = fmt(ham26 + obp);
+        document.getElementById('sc-ham').textContent = fmt(ham26);
+        document.getElementById('sc-obp').textContent = '+' + fmt(obp);
+        document.getElementById('sc-net').textContent = fmt(totalNet);
+
+        document.getElementById('y-2024-yer').textContent = fmt(ham24 + obp);
+        document.getElementById('y-2024-ham').textContent = 'Ham: ' + fmt(ham24);
+        document.getElementById('y-2025-yer').textContent = fmt(ham25 + obp);
+        document.getElementById('y-2025-ham').textContent = 'Ham: ' + fmt(ham25);
+        document.getElementById('y-2026-yer').textContent = fmt(ham26 + obp);
+        document.getElementById('y-2026-ham').textContent = 'Ham: ' + fmt(ham26);
+
+        // Top 3 leverage (+1 net opportunities)
+        var levCandidates = list.filter(function (t) {
+          return (t.soru - calcNet(t.id)) >= 1;
+        }).sort(function (a, b) {
+          return b.coeff[2026] - a.coeff[2026];
+        }).slice(0, 3);
+
+        var levBox = document.getElementById('leverage-list');
+        levBox.innerHTML = '';
+        if (levCandidates.length === 0) {
+          levBox.innerHTML = '<div class="leverage-item"><span>Tüm testler tam net sınırında.</span></div>';
+        } else {
+          levCandidates.forEach(function (t, idx) {
+            var item = document.createElement('div');
+            item.className = 'leverage-item';
+            item.innerHTML =
+              '<span><strong>#' + (idx + 1) + ' ' + t.ad + '</strong> <span class="mono" style="color:var(--dark-muted);font-size:11px;">(' + t.oturum + ')</span></span>' +
+              '<span class="leverage-gain">+' + fmt(t.coeff[2026]) + ' puan / net</span>';
+            levBox.appendChild(item);
+          });
+        }
+
+        // Dynamic insight callout
+        var callout = document.getElementById('leverage-callout');
+        if (scoreType === 'SAY') {
+          callout.textContent = 'Not: 2026 SAY\'da Sosyal Bilimler 1 neti (1,40), ağırlığı iki katı olan Türkçeden (1,22) daha yüksek puan getirdi.';
+        } else if (scoreType === 'EA') {
+          callout.textContent = 'Not: 2026 EA\'da Edebiyat 1 neti (3,16), AYT Matematik 1 netini (2,83) geçti ve puanın %20,1\'ini oluşturdu.';
+        } else if (scoreType === 'SOZ') {
+          callout.textContent = 'Not: 2026 SÖZ\'de Felsefe Grubu (4,05/net) tüm testler arasında en yüksek kaldıraçlı alan oldu.';
+        } else {
+          callout.textContent = 'Not: 2026 DİL\'de YDT katkısı %52,9\'da kalırken TYT testlerinin toplam payı %47,1\'e çıktı.';
+        }
+
+        // Stacked Bar
+        var barEl = document.getElementById('stack-bar');
+        var legEl = document.getElementById('stack-legend');
+        barEl.innerHTML = '';
+        legEl.innerHTML = '';
+        if (earnedTotal > 0) {
+          segs.forEach(function (s) {
+            var pct = (s.val / earnedTotal) * 100;
+            var div = document.createElement('div');
+            div.className = 'stack-seg';
+            div.style.width = pct.toFixed(2) + '%';
+            div.style.backgroundColor = s.color;
+            div.title = s.ad + ': +' + fmt(s.val) + ' puan';
+            barEl.appendChild(div);
+
+            if (pct >= 4) {
+              var span = document.createElement('span');
+              span.innerHTML = '<i class="legend-dot" style="background:' + s.color + '"></i>' + s.ad + ' %' + pct.toFixed(0);
+              legEl.appendChild(span);
+            }
+          });
+        } else {
+          legEl.innerHTML = '<span>Net girdikçe testlerin puan payı burada görünür.</span>';
+        }
+      }
+
+      // TAB 2: Topic Finder & Pareto
+      function renderSubjectFilters() {
+        var box = document.getElementById('subject-filters');
+        box.innerHTML = '';
+        SUBJECTS.forEach(function (sub) {
+          var btn = document.createElement('button');
+          btn.className = 'pill-btn' + (topicFilter === sub ? ' active' : '');
+          btn.textContent = sub;
+          btn.addEventListener('click', function () {
+            topicFilter = sub;
+            renderSubjectFilters();
+            renderTopics();
+          });
+          box.appendChild(btn);
+        });
+      }
+
+      function renderTopics() {
+        var doneNet = 0;
+        var doneCount = 0;
+        TOPICS.forEach(function (t) {
+          if (completedTopics[t.id]) {
+            doneNet += t.ort;
+            doneCount++;
+          }
+        });
+
+        var pct = Math.min(100, (doneNet / 88) * 100);
+        document.getElementById('pareto-net').textContent = doneNet.toFixed(1).replace('.', ',');
+        document.getElementById('pareto-fill').style.width = pct.toFixed(1) + '%';
+        document.getElementById('pareto-checked-count').textContent = doneCount + ' / ' + TOPICS.length + ' konu grubu tamamlandı';
+        document.getElementById('pareto-pct').textContent = '%' + Math.round(pct);
+        document.getElementById('priority-badge').textContent = getLabel(scoreType) + ' · 2026 Puan Getirisine Göre';
+
+        // Top 5 priority missing topics
+        var missing = TOPICS.filter(function (t) { return !completedTopics[t.id]; }).map(function (t) {
+          var c = getTestCoeff2026(scoreType, t.tytTestId);
+          return { topic: t, pts: t.ort * c };
+        }).sort(function (a, b) {
+          return b.pts - a.pts;
+        }).slice(0, 5);
+
+        var pBox = document.getElementById('priority-list');
+        pBox.innerHTML = '';
+        if (missing.length === 0) {
+          pBox.innerHTML = '<div class="priority-row"><span>Tebrikler, listedeki tüm TYT konuları işaretlendi.</span></div>';
+        } else {
+          missing.forEach(function (m, idx) {
+            var row = document.createElement('div');
+            row.className = 'priority-row';
+            row.innerHTML =
+              '<div><strong>' + (idx + 1) + '. ' + m.topic.ad + '</strong> <span class="mono" style="font-size:11px; color:var(--muted);">(' + m.topic.ders + ' · ' + m.topic.siklik + ')</span></div>' +
+              '<div class="mono" style="font-weight:700; color:var(--accent); white-space:nowrap;">+' + fmt(m.pts) + ' puan</div>';
+            pBox.appendChild(row);
+          });
+        }
+
+        // Filtered & sorted topic table
+        var rows = TOPICS.filter(function (t) {
+          if (topicFilter !== 'Tümü' && t.ders !== topicFilter) return false;
+          if (topicSort === 'freq7' && t.siklik !== '7/7') return false;
+          return true;
+        }).slice();
+
+        if (topicSort === 'roi' || topicSort === 'freq7') {
+          rows.sort(function (a, b) {
+            return (b.ort * getTestCoeff2026(scoreType, b.tytTestId)) - (a.ort * getTestCoeff2026(scoreType, a.tytTestId));
+          });
+        }
+
+        var listBox = document.getElementById('topic-rows');
+        listBox.innerHTML = '';
+        rows.forEach(function (t) {
+          var isDone = !!completedTopics[t.id];
+          var pts = t.ort * getTestCoeff2026(scoreType, t.tytTestId);
+          var row = document.createElement('div');
+          row.className = 'topic-row' + (isDone ? ' done' : '');
+          row.innerHTML =
+            '<input type="checkbox" class="topic-check" data-tid="' + t.id + '"' + (isDone ? ' checked' : '') + ' aria-label="' + t.ad + '" />' +
+            '<span class="topic-col-ders mono" style="font-size:12px; color:var(--muted);">' + t.ders + '</span>' +
+            '<span class="topic-title" style="font-weight:600;">' + t.ad + '</span>' +
+            '<span class="mono" style="text-align:center; font-weight:700;">' + t.ort.toFixed(1).replace('.', ',') + '</span>' +
+            '<span style="text-align:center;"><span class="freq-badge ' + (t.siklik === '7/7' ? 'freq-7' : 'freq-other') + '">' + t.siklik + '</span></span>' +
+            '<span class="topic-col-pts mono" style="text-align:right; font-weight:700; color:var(--accent);">+' + fmt(pts) + '</span>';
+          listBox.appendChild(row);
+        });
+
+        document.querySelectorAll('.topic-check').forEach(function (cb) {
+          cb.addEventListener('change', function () {
+            var id = cb.getAttribute('data-tid');
+            if (cb.checked) completedTopics[id] = true;
+            else delete completedTopics[id];
+            try { localStorage.setItem('yks2027_topics_v1', JSON.stringify(completedTopics)); } catch (e) {}
+            renderTopics();
+          });
+        });
+      }
+
+      // Wire Tabs
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+          document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+          btn.classList.add('active');
+          document.getElementById(btn.getAttribute('data-tab')).classList.add('active');
+        });
+      });
+
+      // Wire Score Type Buttons
+      document.querySelectorAll('#score-type-group .seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#score-type-group .seg-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          scoreType = btn.getAttribute('data-type');
+          renderTestRows();
+          renderTopics();
+        });
+      });
+
+      // Wire Topic Sort Buttons
+      document.querySelectorAll('#topic-sort-group .seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#topic-sort-group .seg-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          topicSort = btn.getAttribute('data-sort');
+          renderTopics();
+        });
+      });
+
+      // Wire OBP
+      document.getElementById('diploma-input').addEventListener('input', updateScorecard);
+      document.getElementById('kirik-obp').addEventListener('change', updateScorecard);
+
+      // Sample / Reset
+      document.getElementById('btn-sample').addEventListener('click', function () {
+        inputs = {
+          tyt_tr: { d: 32, y: 4 },
+          tyt_sos: { d: 14, y: 2 },
+          tyt_mat: { d: 28, y: 4 },
+          tyt_fen: { d: 15, y: 2 },
+          ayt_mat: { d: 29, y: 3 },
+          ayt_fiz: { d: 10, y: 2 },
+          ayt_kim: { d: 10, y: 1 },
+          ayt_biy: { d: 10, y: 2 },
+          ayt_edb: { d: 18, y: 3 },
+          ayt_tar1: { d: 7, y: 2 },
+          ayt_cog1: { d: 5, y: 1 },
+          ayt_tar2: { d: 8, y: 2 },
+          ayt_cog2: { d: 8, y: 1 },
+          ayt_fel: { d: 9, y: 2 },
+          ayt_din: { d: 5, y: 1 },
+          ydt: { d: 64, y: 8 }
+        };
+        renderTestRows();
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', function () {
+        inputs = {};
+        renderTestRows();
+      });
+
+      document.getElementById('btn-clear-topics').addEventListener('click', function () {
+        completedTopics = {};
+        try { localStorage.removeItem('yks2027_topics_v1'); } catch (e) {}
+        renderTopics();
+      });
+
+      // Init
+      renderTestRows();
+      renderSubjectFilters();
+      renderTopics();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+{
+  "meta": {
+    "title": "2027 YKS — TYT'de En Çok Soru Gelen Ünite ve Konular",
+    "author": "@umutsahin.tr",
+    "source_slides": 24,
+    "years_total": "2018-2026",
+    "years_count": 9,
+    "topic_sample_years": [2018, 2019, 2021, 2022, 2024, 2025, 2026],
+    "excluded_years": {
+      "2020": "salgın",
+      "2023": "deprem"
+    }
+  },
+  "puan_hesaplama_adimlari": [
+    {
+      "adim": 1,
+      "baslik": "Her testin neti hesaplanır",
+      "formul": "Net = Doğru - Yanlış / 4",
+      "not": null
+    },
+    {
+      "adim": 2,
+      "baslik": "Her testin ortalaması ve standart sapması çıkarılır",
+      "formul": null,
+      "not": "Yalnız son sınıf öğrencilerinin netlerinden."
+    },
+    {
+      "adim": 3,
+      "baslik": "Standart puan hesaplanır",
+      "formul": "(Net - ortalama) / standart_sapma * 10 + 50",
+      "not": null
+    },
+    {
+      "adim": 4,
+      "baslik": "Puan türünün ağırlıklarıyla çarpılıp toplanır",
+      "formul": null,
+      "not": null
+    },
+    {
+      "adim": 5,
+      "baslik": "100-500 arasına yerleştirilir",
+      "formul": null,
+      "not": "En düşük sonuç 100, en yüksek 500."
+    },
+    {
+      "adim": 6,
+      "baslik": "Yerleştirme puanına OBP eklenir",
+      "formul": "OBP_katkisi = Diploma_notu * 5 * 0.12",
+      "not": "En fazla +60 puan."
+    }
+  ],
+  "osym_agirliklari": {
+    "TYT": [
+      { "test": "Türkçe", "soru": 40, "SAY": 13.2, "EA": 13.2, "SOZ": 13.2, "DIL": 13.2 },
+      { "test": "Sosyal Bilimler", "soru": 20, "SAY": 6.8, "EA": 6.8, "SOZ": 6.8, "DIL": 6.8 },
+      { "test": "Temel Matematik", "soru": 40, "SAY": 13.2, "EA": 13.2, "SOZ": 13.2, "DIL": 13.2 },
+      { "test": "Fen Bilimleri", "soru": 20, "SAY": 6.8, "EA": 6.8, "SOZ": 6.8, "DIL": 6.8 }
+    ],
+    "AYT": [
+      { "test": "Matematik", "soru": 40, "SAY": 30.0, "EA": 30.0, "SOZ": null, "DIL": null },
+      { "test": "Fizik", "soru": 14, "SAY": 10.0, "EA": null, "SOZ": null, "DIL": null },
+      { "test": "Kimya", "soru": 13, "SAY": 10.0, "EA": null, "SOZ": null, "DIL": null },
+      { "test": "Biyoloji", "soru": 13, "SAY": 10.0, "EA": null, "SOZ": null, "DIL": null },
+      { "test": "Edebiyat", "soru": 24, "SAY": null, "EA": 18.0, "SOZ": 18.0, "DIL": null },
+      { "test": "Tarih-1", "soru": 10, "SAY": null, "EA": 7.0, "SOZ": 7.0, "DIL": null },
+      { "test": "Coğrafya-1", "soru": 6, "SAY": null, "EA": 5.0, "SOZ": 5.0, "DIL": null },
+      { "test": "Tarih-2", "soru": 11, "SAY": null, "EA": null, "SOZ": 8.0, "DIL": null },
+      { "test": "Coğrafya-2", "soru": 11, "SAY": null, "EA": null, "SOZ": 8.0, "DIL": null },
+      { "test": "Felsefe Grubu", "soru": 12, "SAY": null, "EA": null, "SOZ": 9.0, "DIL": null },
+      { "test": "Din / İlave Felsefe", "soru": 6, "SAY": null, "EA": null, "SOZ": 5.0, "DIL": null }
+    ],
+    "YDT": [
+      { "test": "Yabancı Dil", "soru": 80, "SAY": null, "EA": null, "SOZ": null, "DIL": 60.0 }
+    ]
+  },
+  "net_puan_ve_katki_2024_2026": {
+    "SAY": [
+      { "oturum": "TYT", "test": "Türkçe", "soru": 40, "agirlik_yuzde": 13.2, "net_puani": { "2024": 1.10, "2025": 1.20, "2026": 1.22 }, "katki_2026_yuzde": 12.9, "ort_9_yil_yuzde": 12.4 },
+      { "oturum": "TYT", "test": "Sosyal Bilimler", "soru": 20, "agirlik_yuzde": 6.8, "net_puani": { "2024": 1.11, "2025": 1.27, "2026": 1.40 }, "katki_2026_yuzde": 7.4, "ort_9_yil_yuzde": 6.7 },
+      { "oturum": "TYT", "test": "Temel Matematik", "soru": 40, "agirlik_yuzde": 13.2, "net_puani": { "2024": 1.10, "2025": 1.39, "2026": 1.45 }, "katki_2026_yuzde": 15.3, "ort_9_yil_yuzde": 14.2 },
+      { "oturum": "TYT", "test": "Fen Bilimleri", "soru": 20, "agirlik_yuzde": 6.8, "net_puani": { "2024": 1.19, "2025": 1.07, "2026": 1.16 }, "katki_2026_yuzde": 6.1, "ort_9_yil_yuzde": 6.5 },
+      { "oturum": "AYT", "test": "AYT Matematik", "soru": 40, "agirlik_yuzde": 30.0, "net_puani": { "2024": 3.17, "2025": 2.89, "2026": 2.98 }, "katki_2026_yuzde": 31.5, "ort_9_yil_yuzde": 30.7 },
+      { "oturum": "AYT", "test": "Fizik", "soru": 14, "agirlik_yuzde": 10.0, "net_puani": { "2024": 2.41, "2025": 2.46, "2026": 2.50 }, "katki_2026_yuzde": 9.3, "ort_9_yil_yuzde": 10.6 },
+      { "oturum": "AYT", "test": "Kimya", "soru": 13, "agirlik_yuzde": 10.0, "net_puani": { "2024": 3.05, "2025": 2.53, "2026": 2.49 }, "katki_2026_yuzde": 8.6, "ort_9_yil_yuzde": 9.4 },
+      { "oturum": "AYT", "test": "Biyoloji", "soru": 13, "agirlik_yuzde": 10.0, "net_puani": { "2024": 2.49, "2025": 2.61, "2026": 2.58 }, "katki_2026_yuzde": 8.9, "ort_9_yil_yuzde": 9.5 }
+    ],
+    "EA": [
+      { "oturum": "TYT", "test": "Türkçe", "soru": 40, "agirlik_yuzde": 13.2, "net_puani": { "2024": 1.11, "2025": 1.17, "2026": 1.16 }, "katki_2026_yuzde": 12.3, "ort_9_yil_yuzde": 12.4 },
+      { "oturum": "TYT", "test": "Sosyal Bilimler", "soru": 20, "agirlik_yuzde": 6.8, "net_puani": { "2024": 1.12, "2025": 1.24, "2026": 1.33 }, "katki_2026_yuzde": 7.1, "ort_9_yil_yuzde": 6.6 },
+      { "oturum": "TYT", "test": "Temel Matematik", "soru": 40, "agirlik_yuzde": 13.2, "net_puani": { "2024": 1.12, "2025": 1.35, "2026": 1.38 }, "katki_2026_yuzde": 14.6, "ort_9_yil_yuzde": 14.0 },
+      { "oturum": "TYT", "test": "Fen Bilimleri", "soru": 20, "agirlik_yuzde": 6.8, "net_puani": { "2024": 1.20, "2025": 1.05, "2026": 1.10 }, "katki_2026_yuzde": 5.8, "ort_9_yil_yuzde": 6.5 },
+      { "oturum": "AYT", "test": "AYT Matematik", "soru": 40, "agirlik_yuzde": 30.0, "net_puani": { "2024": 3.20, "2025": 2.83, "2026": 2.83 }, "katki_2026_yuzde": 30.0, "ort_9_yil_yuzde": 30.5 },
+      { "oturum": "AYT", "test": "Edebiyat", "soru": 24, "agirlik_yuzde": 18.0, "net_puani": { "2024": 2.76, "2025": 2.89, "2026": 3.16 }, "katki_2026_yuzde": 20.1, "ort_9_yil_yuzde": 18.5 },
+      { "oturum": "AYT", "test": "Tarih-1", "soru": 10, "agirlik_yuzde": 7.0, "net_puani": { "2024": 2.32, "2025": 2.48, "2026": 2.28 }, "katki_2026_yuzde": 6.1, "ort_9_yil_yuzde": 7.5 },
+      { "oturum": "AYT", "test": "Coğrafya-1", "soru": 6, "agirlik_yuzde": 5.0, "net_puani": { "2024": 2.48, "2025": 2.80, "2026": 2.46 }, "katki_2026_yuzde": 3.9, "ort_9_yil_yuzde": 4.0 }
+    ],
+    "SOZ": [
+      { "oturum": "TYT", "test": "Türkçe", "soru": 40, "agirlik_yuzde": 13.2, "net_puani": { "2024": 1.15, "2025": 1.11, "2026": 1.10 }, "katki_2026_yuzde": 11.7, "ort_9_yil_yuzde": 12.0 },
+      { "oturum": "TYT", "test": "Sosyal Bilimler", "soru": 20, "agirlik_yuzde": 6.8, "net_puani": { "2024": 1.16, "2025": 1.17, "2026": 1.27 }, "katki_2026_yuzde": 6.7, "ort_9_yil_yuzde": 6.5 },
+      { "oturum": "TYT", "test": "Temel Matematik", "soru": 40, "agirlik_yuzde": 13.2, "net_puani": { "2024": 1.16, "2025": 1.29, "2026": 1.32 }, "katki_2026_yuzde": 14.0, "ort_9_yil_yuzde": 13.7 },
+      { "oturum": "TYT", "test": "Fen Bilimleri", "soru": 20, "agirlik_yuzde": 6.8, "net_puani": { "2024": 1.24, "2025": 0.99, "2026": 1.05 }, "katki_2026_yuzde": 5.6, "ort_9_yil_yuzde": 6.3 },
+      { "oturum": "AYT", "test": "Edebiyat", "soru": 24, "agirlik_yuzde": 18.0, "net_puani": { "2024": 2.85, "2025": 2.74, "2026": 3.02 }, "katki_2026_yuzde": 19.2, "ort_9_yil_yuzde": 18.1 },
+      { "oturum": "AYT", "test": "Tarih-1", "soru": 10, "agirlik_yuzde": 7.0, "net_puani": { "2024": 2.40, "2025": 2.35, "2026": 2.18 }, "katki_2026_yuzde": 5.8, "ort_9_yil_yuzde": 7.3 },
+      { "oturum": "AYT", "test": "Coğrafya-1", "soru": 6, "agirlik_yuzde": 5.0, "net_puani": { "2024": 2.55, "2025": 2.65, "2026": 2.34 }, "katki_2026_yuzde": 3.7, "ort_9_yil_yuzde": 3.9 },
+      { "oturum": "AYT", "test": "Tarih-2", "soru": 11, "agirlik_yuzde": 8.0, "net_puani": { "2024": 2.95, "2025": 3.73, "2026": 3.12 }, "katki_2026_yuzde": 9.1, "ort_9_yil_yuzde": 9.9 },
+      { "oturum": "AYT", "test": "Coğrafya-2", "soru": 11, "agirlik_yuzde": 8.0, "net_puani": { "2024": 2.63, "2025": 2.43, "2026": 2.83 }, "katki_2026_yuzde": 8.3, "ort_9_yil_yuzde": 7.3 },
+      { "oturum": "AYT", "test": "Felsefe Grubu", "soru": 12, "agirlik_yuzde": 9.0, "net_puani": { "2024": 3.59, "2025": 3.69, "2026": 4.05 }, "katki_2026_yuzde": 12.9, "ort_9_yil_yuzde": 10.9 },
+      { "oturum": "AYT", "test": "Din / İlave Felsefe", "soru": 6, "agirlik_yuzde": 5.0, "net_puani": { "2024": 2.92, "2025": 2.32, "2026": 1.92 }, "katki_2026_yuzde": 3.1, "ort_9_yil_yuzde": 4.2 }
+    ],
+    "DIL": [
+      { "oturum": "TYT", "test": "Türkçe", "soru": 40, "agirlik_yuzde": 13.2, "net_puani": { "2024": 1.49, "2025": 1.51, "2026": 1.41 }, "katki_2026_yuzde": 14.5, "ort_9_yil_yuzde": 15.1 },
+      { "oturum": "TYT", "test": "Sosyal Bilimler", "soru": 20, "agirlik_yuzde": 6.8, "net_puani": { "2024": 1.50, "2025": 1.60, "2026": 1.63 }, "katki_2026_yuzde": 8.4, "ort_9_yil_yuzde": 8.1 },
+      { "oturum": "TYT", "test": "Temel Matematik", "soru": 40, "agirlik_yuzde": 13.2, "net_puani": { "2024": 1.49, "2025": 1.74, "2026": 1.70 }, "katki_2026_yuzde": 17.4, "ort_9_yil_yuzde": 17.1 },
+      { "oturum": "TYT", "test": "Fen Bilimleri", "soru": 20, "agirlik_yuzde": 6.8, "net_puani": { "2024": 1.61, "2025": 1.35, "2026": 1.34 }, "katki_2026_yuzde": 6.9, "ort_9_yil_yuzde": 7.9 },
+      { "oturum": "YDT", "test": "Yabancı Dil (YDT)", "soru": 80, "agirlik_yuzde": 60.0, "net_puani": { "2024": 2.60, "2025": 2.56, "2026": 2.58 }, "katki_2026_yuzde": 52.9, "ort_9_yil_yuzde": 51.8 }
+    ]
+  },
+  "taban_puan_0_net": {
+    "SAY": { "2024": 133.3, "2025": 132.9, "2026": 121.8 },
+    "EA": { "2024": 132.3, "2025": 129.3, "2026": 123.6 },
+    "SOZ": { "2024": 130.4, "2025": 129.6, "2026": 122.8 },
+    "DIL": { "2024": 110.6, "2025": 105.9, "2026": 109.7 }
+  },
+  "dokuz_yillik_katki_matrisi": {
+    "TYT": [
+      { "test": "Türkçe", "soru": 40, "agirlik_yuzde": 33.0, "yillar": { "2018": 31.3, "2019": 30.7, "2020": 32.0, "2021": 27.7, "2022": 32.1, "2023": 32.3, "2024": 32.8, "2025": 31.9, "2026": 30.7 }, "ort_9_yil": 31.3 },
+      { "test": "Sosyal Bilimler", "soru": 20, "agirlik_yuzde": 17.0, "yillar": { "2018": 17.8, "2019": 15.0, "2020": 18.1, "2021": 14.2, "2022": 17.8, "2023": 16.9, "2024": 16.5, "2025": 16.9, "2026": 17.8 }, "ort_9_yil": 16.8 },
+      { "test": "Temel Matematik", "soru": 40, "agirlik_yuzde": 33.0, "yillar": { "2018": 34.3, "2019": 37.0, "2020": 33.0, "2021": 43.0, "2022": 32.4, "2023": 33.7, "2024": 33.0, "2025": 37.0, "2026": 36.9 }, "ort_9_yil": 35.6 },
+      { "test": "Fen Bilimleri", "soru": 20, "agirlik_yuzde": 17.0, "yillar": { "2018": 16.5, "2019": 17.3, "2020": 16.9, "2021": 15.1, "2022": 17.7, "2023": 17.1, "2024": 17.7, "2025": 14.3, "2026": 14.7 }, "ort_9_yil": 16.4 }
+    ],
+    "SAY": [
+      { "test": "Türkçe", "soru": 40, "agirlik_yuzde": 13.2, "yillar": { "2018": 11.7, "2019": 12.2, "2020": 13.7, "2021": 11.1, "2022": 12.7, "2023": 12.8, "2024": 12.0, "2025": 13.1, "2026": 12.9 }, "ort_9_yil": 12.4 },
+      { "test": "Sosyal Bilimler", "soru": 20, "agirlik_yuzde": 6.8, "yillar": { "2018": 6.7, "2019": 5.9, "2020": 7.7, "2021": 5.7, "2022": 7.0, "2023": 6.6, "2024": 6.1, "2025": 6.9, "2026": 7.4 }, "ort_9_yil": 6.7 },
+      { "test": "Temel Matematik", "soru": 40, "agirlik_yuzde": 13.2, "yillar": { "2018": 12.8, "2019": 14.7, "2020": 14.1, "2021": 17.2, "2022": 12.9, "2023": 13.3, "2024": 12.0, "2025": 15.1, "2026": 15.3 }, "ort_9_yil": 14.2 },
+      { "test": "Fen Bilimleri", "soru": 20, "agirlik_yuzde": 6.8, "yillar": { "2018": 6.2, "2019": 6.8, "2020": 7.2, "2021": 6.1, "2022": 7.0, "2023": 6.8, "2024": 6.5, "2025": 5.8, "2026": 6.1 }, "ort_9_yil": 6.5 },
+      { "test": "AYT Matematik", "soru": 40, "agirlik_yuzde": 30.0, "yillar": { "2018": 31.5, "2019": 29.5, "2020": 26.8, "2021": 33.2, "2022": 27.6, "2023": 30.2, "2024": 34.6, "2025": 31.5, "2026": 31.5 }, "ort_9_yil": 30.7 },
+      { "test": "Fizik", "soru": 14, "agirlik_yuzde": 10.0, "yillar": { "2018": 12.6, "2019": 10.8, "2020": 10.9, "2021": 11.9, "2022": 11.9, "2023": 9.3, "2024": 9.2, "2025": 9.4, "2026": 9.3 }, "ort_9_yil": 10.6 },
+      { "test": "Kimya", "soru": 13, "agirlik_yuzde": 10.0, "yillar": { "2018": 9.3, "2019": 10.1, "2020": 8.9, "2021": 7.8, "2022": 10.2, "2023": 10.2, "2024": 10.8, "2025": 9.0, "2026": 8.6 }, "ort_9_yil": 9.4 },
+      { "test": "Biyoloji", "soru": 13, "agirlik_yuzde": 10.0, "yillar": { "2018": 9.3, "2019": 9.9, "2020": 10.6, "2021": 7.0, "2022": 10.8, "2023": 10.8, "2024": 8.8, "2025": 9.2, "2026": 8.9 }, "ort_9_yil": 9.5 }
+    ],
+    "EA": [
+      { "test": "Türkçe", "soru": 40, "agirlik_yuzde": 13.2, "yillar": { "2018": 12.1, "2019": 12.7, "2020": 13.5, "2021": 11.0, "2022": 12.8, "2023": 12.2, "2024": 12.1, "2025": 12.6, "2026": 12.3 }, "ort_9_yil": 12.4 },
+      { "test": "Sosyal Bilimler", "soru": 20, "agirlik_yuzde": 6.8, "yillar": { "2018": 6.9, "2019": 6.2, "2020": 7.6, "2021": 5.6, "2022": 7.1, "2023": 6.4, "2024": 6.1, "2025": 6.7, "2026": 7.1 }, "ort_9_yil": 6.6 },
+      { "test": "Temel Matematik", "soru": 40, "agirlik_yuzde": 13.2, "yillar": { "2018": 13.3, "2019": 15.2, "2020": 13.9, "2021": 17.0, "2022": 12.9, "2023": 12.8, "2024": 12.2, "2025": 14.6, "2026": 14.6 }, "ort_9_yil": 14.0 },
+      { "test": "Fen Bilimleri", "soru": 20, "agirlik_yuzde": 6.8, "yillar": { "2018": 6.4, "2019": 7.1, "2020": 7.1, "2021": 6.0, "2022": 7.0, "2023": 6.4, "2024": 6.5, "2025": 5.7, "2026": 5.8 }, "ort_9_yil": 6.5 },
+      { "test": "AYT Matematik", "soru": 40, "agirlik_yuzde": 30.0, "yillar": { "2018": 32.6, "2019": 30.7, "2020": 26.3, "2021": 32.9, "2022": 27.8, "2023": 29.1, "2024": 34.8, "2025": 30.5, "2026": 30.0 }, "ort_9_yil": 30.5 },
+      { "test": "Edebiyat", "soru": 24, "agirlik_yuzde": 18.0, "yillar": { "2018": 17.3, "2019": 17.4, "2020": 18.7, "2021": 16.6, "2022": 20.2, "2023": 19.7, "2024": 18.0, "2025": 18.7, "2026": 20.1 }, "ort_9_yil": 18.5 },
+      { "test": "Tarih-1", "soru": 10, "agirlik_yuzde": 7.0, "yillar": { "2018": 7.7, "2019": 7.2, "2020": 8.7, "2021": 7.7, "2022": 8.7, "2023": 8.6, "2024": 6.3, "2025": 6.7, "2026": 6.1 }, "ort_9_yil": 7.5 },
+      { "test": "Coğrafya-1", "soru": 6, "agirlik_yuzde": 5.0, "yillar": { "2018": 3.7, "2019": 3.5, "2020": 4.3, "2021": 3.3, "2022": 3.6, "2023": 4.8, "2024": 4.0, "2025": 4.5, "2026": 3.9 }, "ort_9_yil": 4.0 }
+    ],
+    "SOZ": [
+      { "test": "Türkçe", "soru": 40, "agirlik_yuzde": 13.2, "yillar": { "2018": 12.3, "2019": 13.0, "2020": 12.7, "2021": 10.9, "2022": 11.9, "2023": 11.6, "2024": 12.4, "2025": 12.0, "2026": 11.7 }, "ort_9_yil": 12.0 },
+      { "test": "Sosyal Bilimler", "soru": 20, "agirlik_yuzde": 6.8, "yillar": { "2018": 7.0, "2019": 6.3, "2020": 7.2, "2021": 5.6, "2022": 6.6, "2023": 6.1, "2024": 6.3, "2025": 6.3, "2026": 6.7 }, "ort_9_yil": 6.5 },
+      { "test": "Temel Matematik", "soru": 40, "agirlik_yuzde": 13.2, "yillar": { "2018": 13.5, "2019": 15.6, "2020": 12.9, "2021": 17.0, "2022": 12.0, "2023": 12.1, "2024": 12.5, "2025": 13.9, "2026": 14.0 }, "ort_9_yil": 13.7 },
+      { "test": "Fen Bilimleri", "soru": 20, "agirlik_yuzde": 6.8, "yillar": { "2018": 6.5, "2019": 7.3, "2020": 6.7, "2021": 6.0, "2022": 6.6, "2023": 6.1, "2024": 6.7, "2025": 5.3, "2026": 5.6 }, "ort_9_yil": 6.3 },
+      { "test": "Edebiyat", "soru": 24, "agirlik_yuzde": 18.0, "yillar": { "2018": 17.6, "2019": 17.8, "2020": 17.6, "2021": 16.6, "2022": 18.8, "2023": 18.7, "2024": 18.5, "2025": 17.8, "2026": 19.2 }, "ort_9_yil": 18.1 },
+      { "test": "Tarih-1", "soru": 10, "agirlik_yuzde": 7.0, "yillar": { "2018": 7.8, "2019": 7.4, "2020": 8.1, "2021": 7.6, "2022": 8.1, "2023": 8.1, "2024": 6.5, "2025": 6.3, "2026": 5.8 }, "ort_9_yil": 7.3 },
+      { "test": "Coğrafya-1", "soru": 6, "agirlik_yuzde": 5.0, "yillar": { "2018": 3.7, "2019": 3.6, "2020": 4.1, "2021": 3.2, "2022": 3.3, "2023": 4.6, "2024": 4.1, "2025": 4.3, "2026": 3.7 }, "ort_9_yil": 3.9 },
+      { "test": "Tarih-2", "soru": 11, "agirlik_yuzde": 8.0, "yillar": { "2018": 10.9, "2019": 8.6, "2020": 9.5, "2021": 12.6, "2022": 10.0, "2023": 8.7, "2024": 8.8, "2025": 11.1, "2026": 9.1 }, "ort_9_yil": 9.9 },
+      { "test": "Coğrafya-2", "soru": 11, "agirlik_yuzde": 8.0, "yillar": { "2018": 7.2, "2019": 7.1, "2020": 6.7, "2021": 6.6, "2022": 6.3, "2023": 8.4, "2024": 7.8, "2025": 7.2, "2026": 8.3 }, "ort_9_yil": 7.3 },
+      { "test": "Felsefe Grubu", "soru": 12, "agirlik_yuzde": 9.0, "yillar": { "2018": 10.2, "2019": 8.8, "2020": 9.1, "2021": 10.1, "2022": 12.0, "2023": 11.3, "2024": 11.6, "2025": 12.0, "2026": 12.9 }, "ort_9_yil": 10.9 },
+      { "test": "Din / İlave Felsefe", "soru": 6, "agirlik_yuzde": 5.0, "yillar": { "2018": 3.3, "2019": 4.6, "2020": 5.5, "2021": 3.8, "2022": 4.5, "2023": 4.3, "2024": 4.7, "2025": 3.8, "2026": 3.1 }, "ort_9_yil": 4.2 }
+    ],
+    "DIL": [
+      { "test": "Türkçe", "soru": 40, "agirlik_yuzde": 13.2, "yillar": { "2018": 15.2, "2019": 15.4, "2020": 15.5, "2021": 14.5, "2022": 15.0, "2023": 15.1, "2024": 15.3, "2025": 15.3, "2026": 14.5 }, "ort_9_yil": 15.1 },
+      { "test": "Sosyal Bilimler", "soru": 20, "agirlik_yuzde": 6.8, "yillar": { "2018": 8.6, "2019": 7.5, "2020": 8.7, "2021": 7.4, "2022": 8.3, "2023": 7.9, "2024": 7.7, "2025": 8.1, "2026": 8.4 }, "ort_9_yil": 8.1 },
+      { "test": "Temel Matematik", "soru": 40, "agirlik_yuzde": 13.2, "yillar": { "2018": 16.7, "2019": 18.0, "2020": 16.0, "2021": 22.5, "2022": 15.1, "2023": 15.7, "2024": 15.3, "2025": 17.7, "2026": 17.4 }, "ort_9_yil": 17.1 },
+      { "test": "Fen Bilimleri", "soru": 20, "agirlik_yuzde": 6.8, "yillar": { "2018": 8.0, "2019": 8.7, "2020": 8.1, "2021": 7.9, "2022": 8.3, "2023": 7.9, "2024": 8.3, "2025": 6.9, "2026": 6.9 }, "ort_9_yil": 7.9 },
+      { "test": "Yabancı Dil (YDT)", "soru": 80, "agirlik_yuzde": 60.0, "yillar": { "2018": 51.5, "2019": 50.4, "2020": 51.7, "2021": 47.6, "2022": 53.4, "2023": 53.4, "2024": 53.4, "2025": 52.0, "2026": 52.9 }, "ort_9_yil": 51.8 }
+    ]
+  },
+  "tyt_konu_dagilimi_son_7": {
+    "Turkce": {
+      "soru_sayisi": 40,
+      "gruplar": [
+        {
+          "grup": "Okuma",
+          "yillik_soru": 32,
+          "konular": [
+            { "ad": "Paragrafta Anlam", "yilda_ort": 21.7, "sinav_sikligi": "7/7" },
+            { "ad": "Paragrafın Yapısı", "yilda_ort": 3.9, "sinav_sikligi": "7/7" },
+            { "ad": "Sözcükte Anlam", "yilda_ort": 3.9, "sinav_sikligi": "7/7" },
+            { "ad": "Cümlede Anlam", "yilda_ort": 2.3, "sinav_sikligi": "7/7" }
+          ]
+        },
+        {
+          "grup": "Yazım",
+          "yillik_soru": 4,
+          "konular": [
+            { "ad": "Noktalama İşaretleri", "yilda_ort": 2.0, "sinav_sikligi": "7/7" },
+            { "ad": "Yazım Kuralları", "yilda_ort": 2.0, "sinav_sikligi": "7/7" }
+          ]
+        },
+        {
+          "grup": "Dil Bilgisi",
+          "yillik_soru": 4,
+          "konular": [
+            { "ad": "Cümlenin Ögeleri", "yilda_ort": 1.3, "sinav_sikligi": "6/7" },
+            { "ad": "Yapı Bilgisi (kök ve ekler)", "yilda_ort": 1.0, "sinav_sikligi": "5/7" },
+            { "ad": "Fiilimsiler", "yilda_ort": 0.6, "sinav_sikligi": "4/7" },
+            { "ad": "Sözcük Türleri ve Tamlamalar", "yilda_ort": 0.9, "sinav_sikligi": "4/7" },
+            { "ad": "Ses Bilgisi", "yilda_ort": 0.4, "sinav_sikligi": "3/7" },
+            { "ad": "Cümle Türleri", "yilda_ort": 0.1, "sinav_sikligi": "1/7" }
+          ]
+        }
+      ]
+    },
+    "Temel Matematik": {
+      "soru_sayisi": 30,
+      "gruplar": [
+        {
+          "grup": "Problemler",
+          "yillik_soru": 10.3,
+          "konular": [
+            { "ad": "Yeni Nesil (Rutin Olmayan)", "yilda_ort": 2.4, "sinav_sikligi": "6/7" },
+            { "ad": "Sayı Problemleri", "yilda_ort": 1.4, "sinav_sikligi": "6/7" },
+            { "ad": "Yüzde Problemleri", "yilda_ort": 1.3, "sinav_sikligi": "7/7" },
+            { "ad": "Oran-Orantı Problemleri", "yilda_ort": 1.3, "sinav_sikligi": "4/7" },
+            { "ad": "Yaş Problemleri", "yilda_ort": 0.9, "sinav_sikligi": "6/7" },
+            { "ad": "Periyodik Problemler", "yilda_ort": 0.9, "sinav_sikligi": "5/7" },
+            { "ad": "Hareket Problemleri", "yilda_ort": 0.7, "sinav_sikligi": "5/7" },
+            { "ad": "Kombinasyon Problemleri", "yilda_ort": 0.6, "sinav_sikligi": "3/7" },
+            { "ad": "Küme Problemleri", "yilda_ort": 0.4, "sinav_sikligi": "2/7" },
+            { "ad": "Kesir Problemleri", "yilda_ort": 0.3, "sinav_sikligi": "2/7" },
+            { "ad": "Kâr-Zarar Problemleri", "yilda_ort": 0.1, "sinav_sikligi": "1/7" }
+          ]
+        },
+        {
+          "grup": "Diğer Konular",
+          "yillik_soru": 19.6,
+          "konular": [
+            { "ad": "Üslü İfadeler", "yilda_ort": 1.4, "sinav_sikligi": "7/7" },
+            { "ad": "Rasyonel Sayılar", "yilda_ort": 1.3, "sinav_sikligi": "6/7" },
+            { "ad": "Merkezi Eğilim ve Yayılım Ölçüleri", "yilda_ort": 1.1, "sinav_sikligi": "7/7" },
+            { "ad": "Sayı Basamakları", "yilda_ort": 1.1, "sinav_sikligi": "5/7" },
+            { "ad": "Tek ve Çift Sayılar", "yilda_ort": 1.0, "sinav_sikligi": "7/7" },
+            { "ad": "Fonksiyon Grafikleri", "yilda_ort": 1.0, "sinav_sikligi": "7/7" },
+            { "ad": "Basit Olayların Olasılığı", "yilda_ort": 1.0, "sinav_sikligi": "7/7" },
+            { "ad": "İki Bilinmeyenli Denklemler", "yilda_ort": 1.0, "sinav_sikligi": "5/7" },
+            { "ad": "Diğer 29 konu (her biri yılda 1'den az)", "yilda_ort": 10.6, "sinav_sikligi": "7/7" }
+          ]
+        }
+      ]
+    },
+    "Geometri": {
+      "soru_sayisi": 10,
+      "uniteler": [
+        { "ad": "Üçgenler", "yilda_ort": 4.6, "sinav_sikligi": "7/7", "alt_konular_7_sinav_toplam": { "Dik Üçgende Pisagor Teoremi": 7, "Üçgenlerde Benzerlik Uygulamaları": 5 } },
+        { "ad": "Dörtgenler ve Çokgenler", "yilda_ort": 3.1, "sinav_sikligi": "7/7", "alt_konular_7_sinav_toplam": { "Çokgenler": 7, "Dikdörtgende Alan": 5 } },
+        { "ad": "Uzay Geometri (Katı Cisimler)", "yilda_ort": 2.0, "sinav_sikligi": "7/7", "alt_konular_7_sinav_toplam": { "Dik Prizmalar": 14 } },
+        { "ad": "Çember ve Daire", "yilda_ort": 0.3, "sinav_sikligi": "2/7", "alt_konular_7_sinav_toplam": { "Rutin Olmayan Problemler": 2 } },
+        { "ad": "Dönüşümler", "yilda_ort": 0.1, "sinav_sikligi": "1/7", "alt_konular_7_sinav_toplam": { "Sıralı İkililer ve Kartezyen Çarpım": 1 } }
+      ]
+    },
+    "Tarih": {
+      "soru_sayisi": 5,
+      "uniteler": [
+        { "ad": "Millî Mücadele", "yilda_ort": 1.4, "sinav_sikligi": "7/7" },
+        { "ad": "İlk ve Orta Çağlarda Türk Dünyası", "yilda_ort": 1.0, "sinav_sikligi": "7/7" },
+        { "ad": "Türklerin İslamiyet’i Kabulü", "yilda_ort": 0.9, "sinav_sikligi": "6/7" },
+        { "ad": "Atatürkçülük ve Türk İnkılabı", "yilda_ort": 0.6, "sinav_sikligi": "4/7" },
+        { "ad": "Selçuklu ve Osmanlı (6 ünite)", "yilda_ort": 1.1, "sinav_sikligi": "7/7" }
+      ]
+    },
+    "Coğrafya": {
+      "soru_sayisi": 5,
+      "uniteler": [
+        { "ad": "Doğal Sistemler", "yilda_ort": 2.4, "sinav_sikligi": "7/7" },
+        { "ad": "Beşerî Sistemler", "yilda_ort": 1.1, "sinav_sikligi": "7/7" },
+        { "ad": "Çevre ve Toplum", "yilda_ort": 0.9, "sinav_sikligi": "6/7" },
+        { "ad": "Küresel Ortam: Bölgeler ve Ülkeler", "yilda_ort": 0.6, "sinav_sikligi": "4/7" }
+      ]
+    },
+    "Felsefe": {
+      "soru_sayisi": 5,
+      "uniteler": [
+        { "ad": "Felsefenin Temel Konuları ve Problemleri", "yilda_ort": 4.0, "sinav_sikligi": "7/7" },
+        { "ad": "Felsefeyi Tanıma", "yilda_ort": 0.9, "sinav_sikligi": "6/7" },
+        { "ad": "MÖ 6. – MS 2. Yüzyıl Felsefesi", "yilda_ort": 0.1, "sinav_sikligi": "1/7" }
+      ]
+    },
+    "Din Kültürü": {
+      "soru_sayisi": 5,
+      "uniteler": [
+        { "ad": "Allah İnsan İlişkisi", "yilda_ort": 1.3, "sinav_sikligi": "7/7" },
+        { "ad": "Ahlaki Tutum ve Davranışlar", "yilda_ort": 0.9, "sinav_sikligi": "5/7" },
+        { "ad": "İslam ve İbadet", "yilda_ort": 0.6, "sinav_sikligi": "4/7" },
+        { "ad": "Bilgi ve İnanç", "yilda_ort": 0.6, "sinav_sikligi": "3/7" },
+        { "ad": "Kur’an’a Göre Hz. Muhammed", "yilda_ort": 0.6, "sinav_sikligi": "3/7" },
+        { "ad": "Diğer 7 ünite", "yilda_ort": 1.1, "sinav_sikligi": "5/7" }
+      ]
+    },
+    "Fizik": {
+      "soru_sayisi": 7,
+      "uniteler": [
+        { "ad": "Optik", "yilda_ort": 1.3, "sinav_sikligi": "7/7" },
+        { "ad": "Hareket ve Kuvvet", "yilda_ort": 1.1, "sinav_sikligi": "7/7" },
+        { "ad": "Isı ve Sıcaklık", "yilda_ort": 1.0, "sinav_sikligi": "7/7" },
+        { "ad": "Basınç ve Kaldırma Kuvveti", "yilda_ort": 0.9, "sinav_sikligi": "6/7" },
+        { "ad": "Madde ve Özellikleri", "yilda_ort": 0.7, "sinav_sikligi": "5/7" },
+        { "ad": "Dalgalar", "yilda_ort": 0.7, "sinav_sikligi": "5/7" },
+        { "ad": "Elektrostatik", "yilda_ort": 0.6, "sinav_sikligi": "4/7" },
+        { "ad": "Elektrik ve Manyetizma", "yilda_ort": 0.4, "sinav_sikligi": "3/7" },
+        { "ad": "Diğer 2 ünite", "yilda_ort": 0.3, "sinav_sikligi": "2/7" }
+      ]
+    },
+    "Kimya": {
+      "soru_sayisi": 7,
+      "uniteler": [
+        { "ad": "Kimyasal Türler Arası Etkileşimler", "yilda_ort": 1.1, "sinav_sikligi": "7/7" },
+        { "ad": "Karışımlar", "yilda_ort": 1.1, "sinav_sikligi": "7/7" },
+        { "ad": "Atom ve Periyodik Sistem", "yilda_ort": 1.1, "sinav_sikligi": "7/7" },
+        { "ad": "Maddenin Hâlleri", "yilda_ort": 0.9, "sinav_sikligi": "6/7" },
+        { "ad": "Asitler, Bazlar ve Tuzlar", "yilda_ort": 0.9, "sinav_sikligi": "6/7" },
+        { "ad": "Kimyanın Temel Kanunları", "yilda_ort": 0.9, "sinav_sikligi": "6/7" },
+        { "ad": "Kimya Bilimi", "yilda_ort": 0.7, "sinav_sikligi": "5/7" },
+        { "ad": "Diğer 2 ünite", "yilda_ort": 0.3, "sinav_sikligi": "2/7" }
+      ]
+    },
+    "Biyoloji": {
+      "soru_sayisi": 6,
+      "uniteler": [
+        { "ad": "Hücre", "yilda_ort": 1.3, "sinav_sikligi": "7/7", "alt_konular_7_sinav_toplam": { "Prokaryot ve ökaryot hücre": 3, "Hücre zarı ve kısımları": 3 } },
+        { "ad": "Kalıtımın Genel İlkeleri", "yilda_ort": 1.0, "sinav_sikligi": "7/7", "alt_konular_7_sinav_toplam": { "Soyağacı analizi": 6, "Eşeye bağlı kalıtım": 1 } },
+        { "ad": "Ekosistem Ekolojisi", "yilda_ort": 1.0, "sinav_sikligi": "7/7", "alt_konular_7_sinav_toplam": { "Madde ve enerji akışı": 4 } },
+        { "ad": "Hücre Bölünmeleri", "yilda_ort": 1.0, "sinav_sikligi": "7/7", "alt_konular_7_sinav_toplam": { "Mayoz": 3, "Mitoz": 2, "Eşeysiz üreme": 2 } },
+        { "ad": "Yaşam Bilimi Biyoloji", "yilda_ort": 0.9, "sinav_sikligi": "6/7", "alt_konular_7_sinav_toplam": { "Nükleik asitler": 2, "Lipitler": 2 } },
+        { "ad": "Canlılar Dünyası", "yilda_ort": 0.9, "sinav_sikligi": "6/7", "alt_konular_7_sinav_toplam": { "Mantarlar": 2, "Sınıflandırma": 2 } }
+      ]
+    }
+  },
+  "pareto_ozet": {
+    "toplam_konu": 255,
+    "hedef_konu": 84,
+    "yaklasik_net": 88,
+    "hedef_tyt_puani": 400,
+    "sosyal_yigilma_2026": "6-14 net",
+    "turkce_yigilma_2026": "12-29 net"
+  }
+}
